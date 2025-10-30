@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows WireGuard Setup - Harmony SASE Config Converter</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+    <!-- Navigation Toggle for Mobile -->
+    <button class="nav-toggle" onclick="toggleNav()">☰ Menu</button>
+    <div class="nav-overlay" onclick="toggleNav()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="nav-sidebar">
+        <h2>📚 Harmony SASE WireGuard Config Usage Guide</h2>
+        <ul>
+            <li><a href="../index.html">🏠 Overview</a></li>
+            <li><strong>💻 Desktop Platforms</strong>
+                <ul>
+                    <li><a href="linux.html">🐧 Linux</a></li>
+                    <li><a href="macos.html">🍎 macOS</a></li>
+                    <li><a href="windows.html" class="current">🪟 Windows</a></li>
+                </ul>
+            </li>
+            <li><strong>📱 Mobile Platforms</strong>
+                <ul>
+                    <li><a href="ios.html">🍎 iOS</a></li>
+                    <li><a href="android.html">🤖 Android</a></li>
+                </ul>
+            </li>
+            <li><strong>🛠️ Router/Firewall</strong>
+                <ul>
+                    <li><a href="../routers/openwrt.html">OpenWRT</a></li>
+                    <li><a href="../routers/pfsense.html">pfSense</a></li>
+                    <li><a href="../routers/ubiquiti.html">Ubiquiti</a></li>
+                    <li><a href="../routers/mikrotik.html">MikroTik</a></li>
+                </ul>
+            </li>
+             <li><a href="../troubleshooting.html">🔧 Troubleshooting</a></li>
+             <li><a href="../security.html">🔒 Security</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="content-header">
+            <h1>Windows WireGuard Setup Guide</h1>
+            <p class="breadcrumbs">
+                <a href="../index.html">Home</a> <span>></span>
+                <a href="windows.html">Platforms</a> <span>></span>
+                Windows
+            </p>
+        </header>
+
+        <section id="overview">
+            <h2>Overview</h2>
+            <p>This guide covers WireGuard setup on Windows using the official WireGuard for Windows client. The process involves downloading the installer, importing your configuration, and managing VPN connections.</p>
+
+            <div class="alert alert-info">
+                <strong>Requirements:</strong> Windows 10 version 1607 or later, or Windows 11. Administrator privileges required for installation.
+            </div>
+        </section>
+
+        <section id="installation">
+            <h2>Installation</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Download WireGuard</h3>
+                <p>Download the official WireGuard for Windows installer:</p>
+                <ul>
+                    <li>Visit <a href="https://www.wireguard.com/install/" target="_blank">wireguard.com/install</a></li>
+                    <li>Download the Windows MSI installer</li>
+                    <li>Save the file to your Downloads folder</li>
+                </ul>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Run Installer</h3>
+                <div class="gui-instruction">
+                    <h4>Installation Process</h4>
+                    <div class="gui-path">
+                        Downloads Folder → Right-click wireguard.msi → Install
+                    </div>
+                    <ol>
+                        <li>Locate the downloaded <code>wireguard-*.msi</code> file</li>
+                        <li>Right-click the file and select <strong>Install</strong></li>
+                        <li>If prompted by User Account Control, click <strong>Yes</strong></li>
+                        <li>Follow the installation wizard prompts</li>
+                        <li>Click <strong>Finish</strong> when installation completes</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Verify Installation</h3>
+                <p>Check that WireGuard is properly installed:</p>
+                <div class="gui-instruction">
+                    <h4>Check Installation</h4>
+                    <ol>
+                        <li>Look for the WireGuard icon in the system tray (wire mesh icon)</li>
+                        <li>Right-click the icon to open the context menu</li>
+                        <li>Verify that "Manage tunnels" option is available</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="configuration">
+            <h2>Configuration Import</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Access WireGuard</h3>
+                <div class="gui-instruction">
+                    <h4>Open WireGuard Manager</h4>
+                    <div class="gui-path">
+                        System Tray → WireGuard Icon → Manage tunnels
+                    </div>
+                    <ol>
+                        <li>Click the WireGuard icon in the system tray</li>
+                        <li>Select <strong>Manage tunnels</strong> from the menu</li>
+                        <li>The WireGuard Tunnel Manager window will open</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Import Configuration</h3>
+                <div class="gui-instruction">
+                    <h4>Import Process</h4>
+                    <ol>
+                        <li>In the Tunnel Manager window, click <strong>Add Tunnel</strong></li>
+                        <li>Select <strong>Add empty tunnel...</strong> from the dropdown</li>
+                        <li>Click <strong>Import tunnel(s) from file...</strong></li>
+                        <li>Browse to your <code>wg-import.conf</code> file</li>
+                        <li>Click <strong>Open</strong> to import the configuration</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Review Configuration</h3>
+                <p>After import, verify the tunnel configuration:</p>
+                <ul>
+                    <li>Check the tunnel name (based on your config file)</li>
+                    <li>Verify the interface settings (addresses, DNS, MTU)</li>
+                    <li>Confirm peer settings (public key, endpoint, allowed IPs)</li>
+                    <li>Review persistent keepalive and other advanced settings</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="connection">
+            <h2>Managing Connections</h2>
+
+            <div class="step-by-step">
+                <h3>Connect to VPN</h3>
+                <div class="gui-instruction">
+                    <h4>Activate Tunnel</h4>
+                    <ol>
+                        <li>In the Tunnel Manager, click <strong>Activate</strong> for your tunnel</li>
+                        <li>The status will change to "Active" (green)</li>
+                        <li>Check the data transfer counters to confirm connectivity</li>
+                        <li>The system tray icon will show connection status</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Disconnect from VPN</h3>
+                <div class="gui-instruction">
+                    <h4>Deactivate Tunnel</h4>
+                    <ol>
+                        <li>Click <strong>Deactivate</strong> for your active tunnel</li>
+                        <li>The status will change to "Inactive"</li>
+                        <li>Network traffic will return to your normal connection</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Quick Connect via Tray Icon</h3>
+                <div class="gui-instruction">
+                    <h4>System Tray Control</h4>
+                    <ol>
+                        <li>Right-click the WireGuard icon in the system tray</li>
+                        <li>Select your tunnel name from the menu</li>
+                        <li>Click to toggle connection on/off</li>
+                        <li>Check marks indicate active tunnels</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="startup">
+            <h2>Auto-start Configuration</h2>
+
+            <div class="step-by-step">
+                <h3>Enable Auto-connect</h3>
+                <div class="gui-instruction">
+                    <h4>Startup Settings</h4>
+                    <ol>
+                        <li>Open the Tunnel Manager</li>
+                        <li>Right-click on your tunnel name</li>
+                        <li>Select <strong>Properties</strong></li>
+                        <li>Check <strong>Connect automatically on launch</strong></li>
+                        <li>Optionally check <strong>Connect on system startup</strong></li>
+                        <li>Click <strong>OK</strong> to save</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="powershell">
+            <h2>PowerShell Management</h2>
+            <p>For advanced users or automation, WireGuard can be managed via PowerShell:</p>
+
+            <h3>Check Status</h3>
+            <div class="command-block">Get-Service -Name "WireGuard*" | Select-Object Name, Status</div>
+
+            <h3>Start/Stop Tunnels</h3>
+            <div class="command-block"># Start tunnel
+wireguard /installtunnelservice "C:\path\to\wg-import.conf"
+
+# Stop tunnel
+wireguard /uninstalltunnelservice "TunnelName"</div>
+
+            <div class="alert alert-info">
+                <strong>Note:</strong> PowerShell commands require administrator privileges. Right-click PowerShell and select "Run as administrator".
+            </div>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>Common Issues</h2>
+
+            <div class="alert alert-warning">
+                <strong>Installation Failed:</strong> Ensure you have administrator privileges. Disable antivirus temporarily if it blocks the installation.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Tunnel Won't Activate:</strong> Check Windows Firewall settings. WireGuard may need firewall exceptions.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>DNS Issues:</strong> If DNS resolution fails, check your adapter settings in Control Panel > Network and Sharing Center > Change adapter settings.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Permission Denied:</strong> Run WireGuard as administrator or check your user permissions.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Port Conflicts:</strong> If WireGuard cannot bind to UDP port 51820, check for conflicts with other applications.
+            </div>
+
+            <p>For more detailed troubleshooting, see the <a href="../troubleshooting.html">Troubleshooting Guide</a>.</p>
+        </section>
+
+        <section id="advanced">
+            <h2>Advanced Configuration</h2>
+
+            <h3>Multiple Tunnels</h3>
+            <p>Windows WireGuard supports multiple simultaneous tunnels:</p>
+            <ul>
+                <li>Import multiple configuration files</li>
+                <li>Each appears as a separate tunnel in the manager</li>
+                <li>Activate/deactivate tunnels independently</li>
+                <li>Use different DNS settings per tunnel if needed</li>
+            </ul>
+
+            <h3>Configuration Editing</h3>
+            <div class="gui-instruction">
+                <h4>Edit Tunnel Settings</h4>
+                <ol>
+                    <li>In Tunnel Manager, right-click a tunnel</li>
+                    <li>Select <strong>Edit</strong></li>
+                    <li>Modify interface or peer settings</li>
+                    <li>Click <strong>Save</strong> to apply changes</li>
+                </ol>
+            </div>
+
+            <h3>Log Viewing</h3>
+            <div class="gui-instruction">
+                <h4>View Connection Logs</h4>
+                <ol>
+                    <li>Open Tunnel Manager</li>
+                    <li>Right-click a tunnel</li>
+                    <li>Select <strong>View log</strong></li>
+                    <li>Review connection attempts and errors</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="firewall">
+            <h2>Windows Firewall Configuration</h2>
+
+            <div class="step-by-step">
+                <h3>Allow WireGuard Through Firewall</h3>
+                <div class="gui-instruction">
+                    <h4>Firewall Settings</h4>
+                    <div class="gui-path">
+                        Windows Security → Firewall & network protection → Allow an app through firewall
+                    </div>
+                    <ol>
+                        <li>Open Windows Security (search in Start menu)</li>
+                        <li>Click <strong>Firewall & network protection</strong></li>
+                        <li>Click <strong>Allow an app through firewall</strong></li>
+                        <li>Click <strong>Change settings</strong> (may require admin)</li>
+                        <li>Find "WireGuard" in the list and ensure it's checked</li>
+                        <li>If not present, click <strong>Allow another app...</strong></li>
+                        <li>Browse to WireGuard executable and add it</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Harmony SASE WireGuard Config Converter Documentation</p>
+        <p><a href="https://github.com/sst/opencode">View on GitHub</a></p>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            const sidebar = document.querySelector('.nav-sidebar');
+            const overlay = document.querySelector('.nav-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

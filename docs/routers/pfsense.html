@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pfSense WireGuard Setup - Harmony SASE Config Converter</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+    <!-- Navigation Toggle for Mobile -->
+    <button class="nav-toggle" onclick="toggleNav()">☰ Menu</button>
+    <div class="nav-overlay" onclick="toggleNav()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="nav-sidebar">
+        <h2>📚 Harmony SASE WireGuard Config Usage Guide</h2>
+        <ul>
+            <li><a href="../index.html">🏠 Overview</a></li>
+            <li><strong>💻 Desktop Platforms</strong>
+                <ul>
+                    <li><a href="../platforms/linux.html">🐧 Linux</a></li>
+                    <li><a href="../platforms/macos.html">🍎 macOS</a></li>
+                    <li><a href="../platforms/windows.html">🪟 Windows</a></li>
+                </ul>
+            </li>
+            <li><strong>📱 Mobile Platforms</strong>
+                <ul>
+                    <li><a href="../platforms/ios.html">🍎 iOS</a></li>
+                    <li><a href="../platforms/android.html">🤖 Android</a></li>
+                </ul>
+            </li>
+            <li><strong>🛠️ Router/Firewall</strong>
+                <ul>
+                    <li><a href="openwrt.html">OpenWRT</a></li>
+                    <li><a href="pfsense.html" class="current">pfSense</a></li>
+                    <li><a href="ubiquiti.html">Ubiquiti</a></li>
+                    <li><a href="mikrotik.html">MikroTik</a></li>
+                </ul>
+            </li>
+             <li><a href="../troubleshooting.html">🔧 Troubleshooting</a></li>
+             <li><a href="../security.html">🔒 Security</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="content-header">
+            <h1>pfSense WireGuard Setup Guide</h1>
+            <p class="breadcrumbs">
+                <a href="../index.html">Home</a> <span>></span>
+                <a href="pfsense.html">Routers</a> <span>></span>
+                pfSense
+            </p>
+        </header>
+
+        <section id="overview">
+            <h2>Overview</h2>
+            <p>This guide covers WireGuard setup on pfSense firewalls. pfSense provides comprehensive WireGuard support through its web interface, making it easy to configure site-to-site VPNs and remote access.</p>
+
+            <div class="alert alert-info">
+                <strong>Requirements:</strong> pfSense 2.5.0 or later with WireGuard package installed. Ensure your pfSense hardware has sufficient CPU resources for WireGuard encryption.
+            </div>
+        </section>
+
+        <section id="installation">
+            <h2>WireGuard Package Installation</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Access Package Manager</h3>
+                <p>Log into your pfSense web interface and navigate to package management:</p>
+                <div class="gui-path">
+                    System → Package Manager → Available Packages
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Install WireGuard Package</h3>
+                <ol>
+                    <li>Search for "WireGuard" in the available packages</li>
+                    <li>Click <strong>Install</strong> next to the WireGuard package</li>
+                    <li>Wait for installation to complete</li>
+                    <li>The WireGuard menu will appear under <strong>VPN</strong> in the navigation</li>
+                </ol>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Verify Installation</h3>
+                <p>Check that WireGuard appears in the VPN menu after installation.</p>
+            </div>
+        </section>
+
+        <section id="tunnel-setup">
+            <h2>Tunnel Configuration</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Create New Tunnel</h3>
+                <div class="gui-instruction">
+                    <h4>Access Tunnel Configuration</h4>
+                    <ol>
+                        <li>Navigate to <strong>VPN → WireGuard → Tunnels</strong></li>
+                        <li>Click <strong>Add Tunnel</strong></li>
+                        <li>Configure tunnel settings</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Configure Tunnel Settings</h3>
+                <p>Use the settings from your Harmony SASE-generated configuration:</p>
+
+                <div class="command-block"># Example tunnel configuration
+Name: Harmony SASE-Tunnel
+Description: Harmony SASE WireGuard Connection
+Listen Port: (leave blank for automatic)
+Private Key: [from wg-import.conf PrivateKey]
+Public Key: [derived from PrivateKey]</div>
+
+                <p><strong>Note:</strong> pfSense will automatically generate the public key from your private key.</p>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Add Peer Configuration</h3>
+                <div class="gui-instruction">
+                    <h4>Peer Setup</h4>
+                    <ol>
+                        <li>In the tunnel configuration, scroll to <strong>Peers</strong> section</li>
+                        <li>Click <strong>Add Peer</strong></li>
+                        <li>Enter peer details from Harmony SASE config:</li>
+                    </ol>
+                </div>
+
+                <div class="command-block">Description: Harmony SASE Server
+Public Key: [from wg-import.conf PublicKey]
+Pre-Shared Key: [optional, from config]
+Allowed IPs: [from wg-import.conf AllowedIPs]
+Endpoint: [from wg-import.conf Endpoint]
+Persistent Keepalive: [from wg-import.conf PersistentKeepalive]</div>
+            </div>
+        </section>
+
+        <section id="interface-setup">
+            <h2>Interface and Routing</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Create WireGuard Interface</h3>
+                <div class="gui-instruction">
+                    <h4>Interface Configuration</h4>
+                    <ol>
+                        <li>Go to <strong>Interfaces → Assignments</strong></li>
+                        <li>Click <strong>Add</strong> next to Available network ports</li>
+                        <li>Select the new WireGuard tunnel from the dropdown</li>
+                        <li>Click <strong>Add</strong></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Configure Interface Settings</h3>
+                <p>Configure the interface with settings from your Harmony SASE config:</p>
+
+                <div class="command-block">Description: wg0
+IPv4 Address: [from wg-import.conf Address]
+IPv4 Upstream Gateway: (leave blank)</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Enable Interface</h3>
+                <ol>
+                    <li>Check <strong>Enable</strong> checkbox</li>
+                    <li>Click <strong>Save</strong></li>
+                    <li>Click <strong>Apply Changes</strong></li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="firewall-rules">
+            <h2>Firewall Configuration</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Create Firewall Rules</h3>
+                <div class="gui-instruction">
+                    <h4>Allow WireGuard Traffic</h4>
+                    <ol>
+                        <li>Navigate to <strong>Firewall → Rules</strong></li>
+                        <li>Select the WAN interface tab</li>
+                        <li>Click <strong>Add</strong> to create a new rule</li>
+                    </ol>
+                </div>
+
+                <div class="command-block">Action: Pass
+Interface: WAN
+Address Family: IPv4
+Protocol: UDP
+Source: any
+Destination: WAN address
+Destination Port Range: [WireGuard listen port, usually 51820]</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Configure NAT (if needed)</h3>
+                <p>If you're using WireGuard for remote access behind NAT:</p>
+
+                <div class="gui-instruction">
+                    <h4>NAT Port Forward</h4>
+                    <ol>
+                        <li>Go to <strong>Firewall → NAT → Port Forward</strong></li>
+                        <li>Click <strong>Add</strong></li>
+                        <li>Configure port forwarding for WireGuard traffic</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="testing">
+            <h2>Testing and Verification</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Check Tunnel Status</h3>
+                <div class="command-block"># Via web interface: VPN → WireGuard → Status
+# Or via SSH:
+wg show</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Test Connectivity</h3>
+                <div class="command-block"># Ping the remote endpoint
+ping [remote IP]
+
+# Check routing table
+netstat -rn | grep wg</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Verify Traffic Flow</h3>
+                <p>Check the WireGuard status page for handshake and transfer statistics.</p>
+            </div>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>Common Issues</h2>
+
+            <div class="alert alert-warning">
+                <strong>Package Installation Fails:</strong> Ensure your pfSense version supports WireGuard. Some older versions may require manual kernel module installation.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Tunnel Won't Start:</strong> Check that the private key is correctly entered and the interface is enabled.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>No Connectivity:</strong> Verify firewall rules allow UDP traffic on the WireGuard port and that NAT is properly configured if behind a router.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Performance Issues:</strong> WireGuard can be CPU-intensive. Monitor system resources and consider hardware upgrades if needed.
+            </div>
+
+            <p>For more detailed troubleshooting, see the <a href="../troubleshooting.html">Troubleshooting Guide</a>.</p>
+        </section>
+
+        <section id="advanced">
+            <h2>Advanced Configuration</h2>
+
+            <h3>Site-to-Site VPN</h3>
+            <p>For connecting multiple pfSense firewalls:</p>
+            <ul>
+                <li>Configure tunnels on both ends with appropriate allowed IPs</li>
+                <li>Set up static routes for remote networks</li>
+                <li>Ensure firewall rules allow traffic between sites</li>
+            </ul>
+
+            <h3>Dynamic DNS</h3>
+            <p>If your public IP changes:</p>
+            <ul>
+                <li>Use Dynamic DNS services</li>
+                <li>Update endpoint addresses in peer configurations</li>
+                <li>Consider ddclient package for automatic updates</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Harmony SASE WireGuard Config Converter Documentation</p>
+        <p><a href="https://github.com/sst/opencode">View on GitHub</a></p>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            const sidebar = document.querySelector('.nav-sidebar');
+            const overlay = document.querySelector('.nav-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

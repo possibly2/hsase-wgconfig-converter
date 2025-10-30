@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MikroTik WireGuard Setup - Harmony SASE Config Converter</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+    <!-- Navigation Toggle for Mobile -->
+    <button class="nav-toggle" onclick="toggleNav()">☰ Menu</button>
+    <div class="nav-overlay" onclick="toggleNav()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="nav-sidebar">
+        <h2>📚 Harmony SASE WireGuard Config Usage Guide</h2>
+        <ul>
+            <li><a href="../index.html">🏠 Overview</a></li>
+            <li><strong>💻 Desktop Platforms</strong>
+                <ul>
+                    <li><a href="../platforms/linux.html">🐧 Linux</a></li>
+                    <li><a href="../platforms/macos.html">🍎 macOS</a></li>
+                    <li><a href="../platforms/windows.html">🪟 Windows</a></li>
+                </ul>
+            </li>
+            <li><strong>📱 Mobile Platforms</strong>
+                <ul>
+                    <li><a href="../platforms/ios.html">🍎 iOS</a></li>
+                    <li><a href="../platforms/android.html">🤖 Android</a></li>
+                </ul>
+            </li>
+            <li><strong>🛠️ Router/Firewall</strong>
+                <ul>
+                    <li><a href="openwrt.html">OpenWRT</a></li>
+                    <li><a href="pfsense.html">pfSense</a></li>
+                    <li><a href="ubiquiti.html">Ubiquiti</a></li>
+                    <li><a href="mikrotik.html" class="current">MikroTik</a></li>
+                </ul>
+            </li>
+             <li><a href="../troubleshooting.html">🔧 Troubleshooting</a></li>
+             <li><a href="../security.html">🔒 Security</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="content-header">
+            <h1>MikroTik WireGuard Setup Guide</h1>
+            <p class="breadcrumbs">
+                <a href="../index.html">Home</a> <span>></span>
+                <a href="mikrotik.html">Routers</a> <span>></span>
+                MikroTik
+            </p>
+        </header>
+
+        <section id="overview">
+            <h2>Overview</h2>
+            <p>This guide covers WireGuard setup on MikroTik routers running RouterOS. MikroTik provides comprehensive WireGuard support through both Winbox GUI and command-line interface, making it suitable for enterprise VPN deployments.</p>
+
+            <div class="alert alert-info">
+                <strong>Requirements:</strong> RouterOS v7.0+ with WireGuard package. Ensure your MikroTik device has sufficient RAM and CPU for WireGuard operations.
+            </div>
+        </section>
+
+        <section id="package-installation">
+            <h2>WireGuard Package Installation</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Check RouterOS Version</h3>
+                <div class="command-block">system resource print</div>
+                <p>Ensure RouterOS version is 7.0 or higher for native WireGuard support.</p>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Enable WireGuard Package</h3>
+                <div class="command-block"># Via command line
+system package enable wireguard
+
+# Or via Winbox: System → Packages → Check WireGuard → Enable</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Reboot Device</h3>
+                <div class="command-block">system reboot</div>
+                <p>Reboot is required after enabling the WireGuard package.</p>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 4: Verify Installation</h3>
+                <div class="command-block">interface wireguard print</div>
+                <p>This should show WireGuard interface options are available.</p>
+            </div>
+        </section>
+
+        <section id="winbox-setup">
+            <h2>Winbox GUI Setup</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Connect to Router</h3>
+                <p>Open Winbox and connect to your MikroTik device.</p>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Create WireGuard Interface</h3>
+                <div class="gui-instruction">
+                    <h4>Interface Configuration</h4>
+                    <ol>
+                        <li>Navigate to <strong>Interfaces</strong></li>
+                        <li>Click <strong>+</strong> to add new interface</li>
+                        <li>Select <strong>WireGuard</strong> from the dropdown</li>
+                        <li>Configure interface settings</li>
+                    </ol>
+                </div>
+
+                <div class="command-block">Name: wg-hsase
+MTU: 1420
+Listen Port: 51820</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Configure Private Key</h3>
+                <p>In the WireGuard interface settings:</p>
+
+                <div class="command-block">Private Key: [from wg-import.conf PrivateKey]
+Public Key: (automatically generated)</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 4: Add WireGuard Peer</h3>
+                <div class="gui-instruction">
+                    <h4>Peer Configuration</h4>
+                    <ol>
+                        <li>In the WireGuard interface window, go to <strong>Peers</strong> tab</li>
+                        <li>Click <strong>+</strong> to add a peer</li>
+                        <li>Enter peer details from Harmony SASE config</li>
+                    </ol>
+                </div>
+
+                <div class="command-block">Interface: wg-hsase
+Public Key: [from wg-import.conf PublicKey]
+Pre-Shared Key: (optional)
+Allowed Address: [from wg-import.conf AllowedIPs]
+Endpoint: [from wg-import.conf Endpoint]
+Endpoint Port: [from wg-import.conf port]
+Persistent Keepalive: [from wg-import.conf PersistentKeepalive]</div>
+            </div>
+        </section>
+
+        <section id="cli-setup">
+            <h2>Command Line Setup</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Create WireGuard Interface</h3>
+                <div class="command-block">interface wireguard add name=wg-hsase listen-port=51820 mtu=1420 private-key="[from wg-import.conf PrivateKey]"</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Add Peer</h3>
+                <div class="command-block">interface wireguard peers add interface=wg-hsase public-key="[from wg-import.conf PublicKey]" allowed-address=[from wg-import.conf AllowedIPs] endpoint-address=[from wg-import.conf Endpoint] endpoint-port=[port] persistent-keepalive=[from wg-import.conf PersistentKeepalive]</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Configure IP Address</h3>
+                <div class="command-block">ip address add address=[from wg-import.conf Address] interface=wg-hsase</div>
+            </div>
+        </section>
+
+        <section id="routing-firewall">
+            <h2>Routing and Firewall Configuration</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Add Routes</h3>
+                <div class="command-block"># Add route for VPN traffic
+ip route add dst-address=[remote network] gateway=wg-hsase
+
+# For full tunnel (0.0.0.0/0)
+ip route add dst-address=0.0.0.0/0 gateway=wg-hsase</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Configure Firewall</h3>
+                <div class="command-block"># Allow WireGuard traffic
+ip firewall filter add chain=input protocol=udp dst-port=51820 action=accept place-before=0 comment="WireGuard"
+
+# Allow VPN traffic
+ip firewall filter add chain=forward action=accept place-before=0 comment="WireGuard VPN"</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: NAT Configuration (if needed)</h3>
+                <div class="command-block"># Source NAT for VPN clients
+ip firewall nat add chain=srcnat out-interface=wg-hsase action=masquerade</div>
+            </div>
+        </section>
+
+        <section id="verification">
+            <h2>Verification and Monitoring</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Check Interface Status</h3>
+                <div class="command-block">interface wireguard print
+interface wireguard peers print</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Monitor Connections</h3>
+                <div class="command-block"># Check peer status
+interface wireguard peers print stats
+
+# Monitor traffic
+interface print stats where name=wg-hsase</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Test Connectivity</h3>
+                <div class="command-block"># Ping remote endpoint
+ping [remote IP] interface=wg-hsase
+
+# Traceroute through VPN
+tool traceroute [destination] use-dns=yes</div>
+            </div>
+        </section>
+
+        <section id="advanced-config">
+            <h2>Advanced Configuration</h2>
+
+            <h3>Site-to-Site VPN</h3>
+            <p>For connecting multiple MikroTik routers:</p>
+            <ul>
+                <li>Configure matching allowed addresses on both ends</li>
+                <li>Set up proper routing between sites</li>
+                <li>Use different port numbers if multiple tunnels</li>
+            </ul>
+
+            <h3>Client VPN</h3>
+            <p>For remote user access:</p>
+            <ul>
+                <li>Assign IP addresses from a dedicated pool</li>
+                <li>Configure RADIUS authentication if needed</li>
+                <li>Set up DNS and DHCP for VPN clients</li>
+            </ul>
+
+            <h3>Performance Tuning</h3>
+            <ul>
+                <li>Adjust MTU for your network (default 1420 is usually good)</li>
+                <li>Monitor CPU usage with WireGuard active</li>
+                <li>Consider hardware acceleration on CHR (Cloud Hosted Router)</li>
+            </ul>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>Common Issues</h2>
+
+            <div class="alert alert-warning">
+                <strong>RouterOS Version Too Old:</strong> Upgrade to RouterOS 7.0+ for WireGuard support. Check with <code>system resource print</code>.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Package Not Available:</strong> Some older MikroTik models may not support WireGuard. Check device compatibility.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Firewall Blocking:</strong> Ensure input chain allows UDP traffic on WireGuard port and forward chain allows VPN traffic.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Key Format Issues:</strong> Ensure private and public keys are in correct format. MikroTik is strict about base64 encoding.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>MTU Problems:</strong> If experiencing connectivity issues, try lowering MTU to 1280 or adjust based on your ISP requirements.
+            </div>
+
+            <p>For more detailed troubleshooting, see the <a href="../troubleshooting.html">Troubleshooting Guide</a>.</p>
+        </section>
+
+        <section id="backup-restore">
+            <h2>Backup and Restore</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Export Configuration</h3>
+                <div class="command-block"># Export WireGuard configuration
+export file=wireguard-backup</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Backup Keys</h3>
+                <p>Important: Backup your private keys separately as they are sensitive:</p>
+
+                <div class="command-block"># Show private key (keep secure!)
+interface wireguard print detail</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Harmony SASE WireGuard Config Converter Documentation</p>
+        <p><a href="https://github.com/sst/opencode">View on GitHub</a></p>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            const sidebar = document.querySelector('.nav-sidebar');
+            const overlay = document.querySelector('.nav-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

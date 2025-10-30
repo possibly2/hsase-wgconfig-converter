@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenWRT WireGuard Setup - Harmony SASE Config Converter</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+    <!-- Navigation Toggle for Mobile -->
+    <button class="nav-toggle" onclick="toggleNav()">☰ Menu</button>
+    <div class="nav-overlay" onclick="toggleNav()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="nav-sidebar">
+        <h2>📚 Harmony SASE WireGuard Config Usage Guide</h2>
+        <ul>
+            <li><a href="../index.html">🏠 Overview</a></li>
+            <li><strong>💻 Desktop Platforms</strong>
+                <ul>
+                    <li><a href="../platforms/linux.html">🐧 Linux</a></li>
+                    <li><a href="../platforms/macos.html">🍎 macOS</a></li>
+                    <li><a href="../platforms/windows.html">🪟 Windows</a></li>
+                </ul>
+            </li>
+            <li><strong>📱 Mobile Platforms</strong>
+                <ul>
+                    <li><a href="../platforms/ios.html">🍎 iOS</a></li>
+                    <li><a href="../platforms/android.html">🤖 Android</a></li>
+                </ul>
+            </li>
+            <li><strong>🛠️ Router/Firewall</strong>
+                <ul>
+                    <li><a href="openwrt.html" class="current">OpenWRT</a></li>
+                    <li><a href="pfsense.html">pfSense</a></li>
+                    <li><a href="ubiquiti.html">Ubiquiti</a></li>
+                    <li><a href="mikrotik.html">MikroTik</a></li>
+                </ul>
+            </li>
+             <li><a href="../troubleshooting.html">🔧 Troubleshooting</a></li>
+             <li><a href="../security.html">🔒 Security</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="content-header">
+            <h1>OpenWRT WireGuard Setup Guide</h1>
+            <p class="breadcrumbs">
+                <a href="../index.html">Home</a> <span>></span>
+                <a href="openwrt.html">Routers</a> <span>></span>
+                OpenWRT
+            </p>
+        </header>
+
+        <section id="overview">
+            <h2>Overview</h2>
+            <p>This guide covers WireGuard setup on OpenWRT routers. OpenWRT provides excellent WireGuard support through LuCI (web interface) and UCI (command-line) configuration methods.</p>
+
+            <div class="alert alert-info">
+                <strong>Requirements:</strong> OpenWRT 18.06 or later with WireGuard kernel module support. Check your router's hardware compatibility.
+            </div>
+        </section>
+
+        <section id="installation">
+            <h2>Installation</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Update Package Lists</h3>
+                <div class="command-block">opkg update</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Install WireGuard Packages</h3>
+                <div class="command-block">opkg install wireguard-tools kmod-wireguard luci-app-wireguard luci-proto-wireguard</div>
+
+                <p>Package descriptions:</p>
+                <ul>
+                    <li><code>wireguard-tools</code>: Core WireGuard utilities</li>
+                    <li><code>kmod-wireguard</code>: Kernel module for WireGuard</li>
+                    <li><code>luci-app-wireguard</code>: Web interface integration</li>
+                    <li><code>luci-proto-wireguard</code>: Protocol support for interfaces</li>
+                </ul>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Verify Installation</h3>
+                <div class="command-block">opkg list-installed | grep wireguard</div>
+            </div>
+        </section>
+
+        <section id="luci-setup">
+            <h2>LuCI Web Interface Setup</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Access LuCI</h3>
+                <div class="gui-instruction">
+                    <h4>Web Interface Access</h4>
+                    <ol>
+                        <li>Open a web browser</li>
+                        <li>Navigate to <code>http://192.168.1.1</code> (or your router's IP)</li>
+                        <li>Log in with your OpenWRT credentials</li>
+                        <li>You should see the LuCI web interface</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Generate Keys</h3>
+                <div class="gui-instruction">
+                    <h4>Key Generation</h4>
+                    <div class="gui-path">
+                        Network → Interfaces → Add new interface
+                    </div>
+                    <ol>
+                        <li>Go to <strong>Network</strong> → <strong>Interfaces</strong></li>
+                        <li>Click <strong>Add new interface</strong></li>
+                        <li>Enter a name (e.g., "wg0")</li>
+                        <li>Select <strong>WireGuard VPN</strong> as protocol</li>
+                        <li>Click <strong>Create interface</strong></li>
+                        <li>LuCI will automatically generate private/public keys</li>
+                        <li>Note down the public key for server configuration</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Configure Interface</h3>
+                <div class="gui-instruction">
+                    <h4>Interface Configuration</h4>
+                    <ol>
+                        <li>In the interface settings, go to the <strong>General Setup</strong> tab</li>
+                        <li>Set the private key (generated automatically)</li>
+                        <li>Add listen port (e.g., 51820)</li>
+                        <li>Set IP addresses (e.g., 10.0.0.1/24 for server)</li>
+                        <li>Configure DNS if needed</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 4: Add Peers</h3>
+                <div class="gui-instruction">
+                    <h4>Peer Configuration</h4>
+                    <ol>
+                        <li>Go to the <strong>Peers</strong> tab in the interface</li>
+                        <li>Click <strong>Add peer</strong></li>
+                        <li>Enter a description (e.g., "Client 1")</li>
+                        <li>Paste the client's public key</li>
+                        <li>Set allowed IPs (e.g., 10.0.0.2/32)</li>
+                        <li>Optionally set endpoint and persistent keepalive</li>
+                        <li>Click <strong>Save & Apply</strong></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="uci-setup">
+            <h2>UCI Command-Line Setup</h2>
+            <p>For advanced users or scripting, use UCI commands:</p>
+
+            <div class="step-by-step">
+                <h3>Step 1: Configure Network Interface</h3>
+                <div class="command-block"># Add WireGuard interface
+uci set network.wg0=interface
+uci set network.wg0.proto='wireguard'
+uci set network.wg0.private_key='YOUR_PRIVATE_KEY'
+uci set network.wg0.listen_port='51820'
+uci set network.wg0.addresses='10.0.0.1/24'</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Add Peers</h3>
+                <div class="command-block"># Add peer section
+uci add network wireguard_wg0
+uci set network.@wireguard_wg0[-1].public_key='CLIENT_PUBLIC_KEY'
+uci set network.@wireguard_wg0[-1].allowed_ips='10.0.0.2/32'
+uci set network.@wireguard_wg0[-1].endpoint_host='client.example.com'
+uci set network.@wireguard_wg0[-1].endpoint_port='51820'
+uci set network.@wireguard_wg0[-1].persistent_keepalive='25'</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Configure Firewall</h3>
+                <div class="command-block"># Add firewall zone
+uci add firewall zone
+uci set firewall.@zone[-1].name='wg'
+uci set firewall.@zone[-1].input='ACCEPT'
+uci set firewall.@zone[-1].output='ACCEPT'
+uci set firewall.@zone[-1].forward='ACCEPT'
+uci add_list firewall.@zone[-1].network='wg0'
+
+# Allow WireGuard port
+uci add firewall rule
+uci set firewall.@rule[-1].name='Allow-WireGuard'
+uci set firewall.@rule[-1].src='wan'
+uci set firewall.@rule[-1].dest_port='51820'
+uci set firewall.@rule[-1].proto='udp'
+uci set firewall.@rule[-1].target='ACCEPT'</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 4: Apply Changes</h3>
+                <div class="command-block">uci commit
+/etc/init.d/network restart
+/etc/init.d/firewall restart</div>
+            </div>
+        </section>
+
+        <section id="client-config">
+            <h2>Client Configuration Import</h2>
+
+            <div class="step-by-step">
+                <h3>Using Generated Config Files</h3>
+                <p>If you have client configuration files from the Harmony SASE converter:</p>
+
+                <div class="command-block"># Transfer config to router
+scp wg-import.conf root@192.168.1.1:/tmp/
+
+# On router, convert to UCI format
+ssh root@192.168.1.1 << 'EOF'
+# Extract values from config file
+PRIVATE_KEY=$(grep PrivateKey /tmp/wg-import.conf | cut -d' ' -f3)
+ADDRESS=$(grep Address /tmp/wg-import.conf | cut -d' ' -f3)
+DNS=$(grep DNS /tmp/wg-import.conf | cut -d' ' -f3)
+PEER_KEY=$(grep PublicKey /tmp/wg-import.conf | cut -d' ' -f3 | tail -1)
+ENDPOINT=$(grep Endpoint /tmp/wg-import.conf | cut -d' ' -f3)
+ALLOWED_IPS=$(grep AllowedIPs /tmp/wg-import.conf | cut -d' ' -f3 | tail -1)
+
+# Configure as client
+uci set network.wgclient=interface
+uci set network.wgclient.proto='wireguard'
+uci set network.wgclient.private_key="$PRIVATE_KEY"
+uci set network.wgclient.addresses="$ADDRESS"
+uci set network.wgclient.dns="$DNS"
+
+uci add network wireguard_wgclient
+uci set network.@wireguard_wgclient[-1].public_key="$PEER_KEY"
+uci set network.@wireguard_wgclient[-1].allowed_ips="$ALLOWED_IPS"
+uci set network.@wireguard_wgclient[-1].endpoint_host="$(echo $ENDPOINT | cut -d: -f1)"
+uci set network.@wireguard_wgclient[-1].endpoint_port="$(echo $ENDPOINT | cut -d: -f2)"
+
+uci commit
+/etc/init.d/network restart
+EOF</div>
+            </div>
+        </section>
+
+        <section id="routing">
+            <h2>Routing & NAT Configuration</h2>
+
+            <div class="step-by-step">
+                <h3>Enable IP Forwarding</h3>
+                <div class="command-block">uci set firewall.@defaults[0].forward='ACCEPT'
+uci commit firewall
+/etc/init.d/firewall restart</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Masquerading (NAT)</h3>
+                <div class="command-block"># Enable NAT for VPN clients
+uci set firewall.wg.masq='1'
+uci commit firewall
+/etc/init.d/firewall restart</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Route All Traffic</h3>
+                <p>To route all client traffic through the VPN:</p>
+                <div class="command-block"># Set allowed_ips to 0.0.0.0/0 on peer config
+uci set network.@wireguard_wg0[0].allowed_ips='0.0.0.0/0'
+uci commit
+/etc/init.d/network restart</div>
+            </div>
+        </section>
+
+        <section id="monitoring">
+            <h2>Monitoring & Troubleshooting</h2>
+
+            <div class="step-by-step">
+                <h3>Check Interface Status</h3>
+                <div class="command-block">wg show
+ip addr show wg0</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>View Handshake Status</h3>
+                <div class="command-block">wg show wg0 latest-handshakes</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Check Logs</h3>
+                <div class="command-block">logread | grep wireguard</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Test Connectivity</h3>
+                <div class="command-block">ping 10.0.0.2  # Test client connectivity</div>
+            </div>
+        </section>
+
+        <section id="performance">
+            <h2>Performance Optimization</h2>
+
+            <div class="step-by-step">
+                <h3>MTU Settings</h3>
+                <div class="command-block"># Set appropriate MTU
+uci set network.wg0.mtu='1420'
+uci commit
+/etc/init.d/network restart</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Kernel Module Verification</h3>
+                <div class="command-block">lsmod | grep wireguard
+dmesg | grep wireguard</div>
+            </div>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>Common Issues</h2>
+
+            <div class="alert alert-warning">
+                <strong>Kernel Module Missing:</strong> Ensure kmod-wireguard is installed and the kernel supports WireGuard. Some older routers may need custom firmware.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Interface Not Coming Up:</strong> Check UCI configuration syntax. Use <code>uci show network</code> to verify settings.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Firewall Blocking:</strong> Verify firewall rules allow UDP traffic on the WireGuard port. Check <code>uci show firewall</code>.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Routing Issues:</strong> Ensure IP forwarding is enabled and NAT is configured correctly for client internet access.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Key Format Errors:</strong> WireGuard keys must be base64-encoded. Use <code>wg genkey</code> to generate valid keys.
+            </div>
+
+            <p>For more detailed troubleshooting, see the <a href="../troubleshooting.html">Troubleshooting Guide</a>.</p>
+        </section>
+
+        <section id="backup">
+            <h2>Configuration Backup</h2>
+
+            <div class="step-by-step">
+                <h3>Backup UCI Configuration</h3>
+                <div class="command-block">uci export network > /tmp/network.backup
+uci export firewall > /tmp/firewall.backup</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Backup WireGuard Keys</h3>
+                <div class="command-block">wg showconf wg0 > /tmp/wg0.conf.backup</div>
+            </div>
+        </section>
+
+        <section id="advanced">
+            <h2>Advanced Configuration</h2>
+
+            <h3>Multiple Interfaces</h3>
+            <p>OpenWRT supports multiple WireGuard interfaces:</p>
+            <div class="command-block"># Create second interface
+uci set network.wg1=interface
+uci set network.wg1.proto='wireguard'
+# ... configure as needed</div>
+
+            <h3>Dynamic DNS</h3>
+            <div class="command-block"># Install ddns scripts
+opkg install ddns-scripts-wireguard
+
+# Configure DDNS for endpoint
+uci set ddns.wireguard=service
+uci set ddns.wireguard.service_name='your-ddns-provider'
+uci set ddns.wireguard.domain='your-domain'
+uci set ddns.wireguard.username='your-username'
+uci set ddns.wireguard.password='your-password'</div>
+
+            <h3>Policy-Based Routing</h3>
+            <p>Route specific traffic through WireGuard:</p>
+            <div class="command-block"># Add PBR rules
+uci add firewall rule
+uci set firewall.@rule[-1].name='WireGuard-PBR'
+uci set firewall.@rule[-1].src='lan'
+uci set firewall.@rule[-1].dest='wan'
+uci set firewall.@rule[-1].src_ip='192.168.1.100'
+uci set firewall.@rule[-1].lookup='200'
+uci commit firewall</div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Harmony SASE WireGuard Config Converter Documentation</p>
+        <p><a href="https://github.com/sst/opencode">View on GitHub</a></p>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            const sidebar = document.querySelector('.nav-sidebar');
+            const overlay = document.querySelector('.nav-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

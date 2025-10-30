@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux WireGuard Setup - Harmony SASE Config Converter</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+    <!-- Navigation Toggle for Mobile -->
+    <button class="nav-toggle" onclick="toggleNav()">☰ Menu</button>
+    <div class="nav-overlay" onclick="toggleNav()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="nav-sidebar">
+        <h2>📚 Harmony SASE WireGuard Config Usage Guide</h2>
+        <ul>
+            <li><a href="../index.html">🏠 Overview</a></li>
+            <li><strong>💻 Desktop Platforms</strong>
+                <ul>
+                    <li><a href="linux.html" class="current">🐧 Linux</a></li>
+                    <li><a href="macos.html">🍎 macOS</a></li>
+                    <li><a href="windows.html">🪟 Windows</a></li>
+                </ul>
+            </li>
+            <li><strong>📱 Mobile Platforms</strong>
+                <ul>
+                    <li><a href="ios.html">🍎 iOS</a></li>
+                    <li><a href="android.html">🤖 Android</a></li>
+                </ul>
+            </li>
+            <li><strong>🛠️ Router/Firewall</strong>
+                <ul>
+                    <li><a href="../routers/openwrt.html">OpenWRT</a></li>
+                    <li><a href="../routers/pfsense.html">pfSense</a></li>
+                    <li><a href="../routers/ubiquiti.html">Ubiquiti</a></li>
+                    <li><a href="../routers/mikrotik.html">MikroTik</a></li>
+                </ul>
+            </li>
+             <li><a href="../troubleshooting.html">🔧 Troubleshooting</a></li>
+             <li><a href="../security.html">🔒 Security</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="content-header">
+            <h1>Linux WireGuard Setup Guide</h1>
+            <p class="breadcrumbs">
+                <a href="../index.html">Home</a> <span>></span>
+                <a href="linux.html">Platforms</a> <span>></span>
+                Linux
+            </p>
+        </header>
+
+        <section id="overview">
+            <h2>Overview</h2>
+            <p>This guide covers WireGuard setup on Linux distributions including Ubuntu, CentOS, Fedora, Arch Linux, and others. The process varies slightly between distributions but follows similar patterns.</p>
+
+            <div class="alert alert-info">
+                <strong>Prerequisites:</strong> You need administrative (sudo) access to install WireGuard and manage network interfaces.
+            </div>
+        </section>
+
+        <section id="installation">
+            <h2>Installation</h2>
+
+            <h3>Ubuntu/Debian</h3>
+            <div class="command-block">sudo apt update
+sudo apt install wireguard wireguard-tools</div>
+
+            <h3>CentOS/RHEL/Fedora</h3>
+            <div class="command-block">sudo dnf install wireguard-tools
+# Or for CentOS/RHEL 8+:
+sudo yum install wireguard-tools</div>
+
+            <h3>Arch Linux</h3>
+            <div class="command-block">sudo pacman -S wireguard-tools</div>
+
+            <h3>OpenSUSE</h3>
+            <div class="command-block">sudo zypper install wireguard-tools</div>
+        </section>
+
+        <section id="quick-import">
+            <h2>Quick Import (Recommended)</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Generate Config with Harmony SASE Script</h3>
+                <p>First, generate your WireGuard configuration using the Harmony SASE converter:</p>
+
+                <div class="command-block">curl -s "https://api.eu.sase.checkpoint.com/api/networks/JQaIgttvbI/tunnels/xgHNzwcLqT/wireguard-config/abc123" | ./hsase-script-to-wgcfg.sh</div>
+
+                <p>This creates <code>wg-import.conf</code> with all necessary settings.</p>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Import Configuration</h3>
+                <p>Copy the generated configuration to WireGuard:</p>
+
+                <div class="command-block">sudo cp wg-import.conf /etc/wireguard/wg0.conf
+sudo chmod 600 /etc/wireguard/wg0.conf</div>
+
+                <p>The file contains all required settings from your Harmony SASE tunnel.</p>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Start VPN</h3>
+                <div class="command-block">sudo wg-quick up wg0</div>
+                <p>Your VPN connection is now active!</p>
+            </div>
+        </section>
+
+        <section id="manual-setup">
+            <h2>Manual Configuration (Advanced)</h2>
+            <p>If you prefer to configure WireGuard manually instead of using the Harmony SASE-generated config:</p>
+
+            <div class="step-by-step">
+                <h3>Manual Interface Setup</h3>
+                <p>Create WireGuard interface manually:</p>
+
+                <div class="command-block">sudo ip link add wg0 type wireguard
+sudo ip addr add [your-ip]/32 dev wg0
+sudo wg setconf wg0 /etc/wireguard/wg0.conf
+sudo ip link set wg0 up</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Enable IP Forwarding (if needed)</h3>
+                <p>For routing traffic through the VPN, enable IP forwarding:</p>
+
+                <div class="command-block">sudo sysctl -w net.ipv4.ip_forward=1
+sudo sysctl -w net.ipv6.conf.all.forwarding=1</div>
+
+                <p>To make this permanent, edit <code>/etc/sysctl.conf</code> and uncomment the forwarding lines.</p>
+            </div>
+        </section>
+
+        <section id="management">
+            <h2>VPN Management</h2>
+
+            <h3>Start VPN</h3>
+            <div class="command-block">sudo wg-quick up wg0</div>
+
+            <h3>Stop VPN</h3>
+            <div class="command-block">sudo wg-quick down wg0</div>
+
+            <h3>Check Connection Status</h3>
+            <div class="command-block">sudo wg show wg0</div>
+
+            <h3>View Network Information</h3>
+            <div class="command-block">ip addr show wg0
+ip route show</div>
+        </section>
+
+        <section id="systemd">
+            <h2>Systemd Service Management</h2>
+
+            <div class="step-by-step">
+                <h3>Enable Auto-start on Boot</h3>
+                <div class="command-block">sudo systemctl enable wg-quick@wg0</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Start Service</h3>
+                <div class="command-block">sudo systemctl start wg-quick@wg0</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Check Service Status</h3>
+                <div class="command-block">sudo systemctl status wg-quick@wg0</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Stop Service</h3>
+                <div class="command-block">sudo systemctl stop wg-quick@wg0</div>
+            </div>
+        </section>
+
+        <section id="network-manager">
+            <h2>NetworkManager Integration</h2>
+            <p>Many desktop Linux distributions use NetworkManager for network configuration.</p>
+
+            <div class="gui-instruction">
+                <h4>Step 1: Access Network Settings</h4>
+                <div class="gui-path">
+                    Settings → Network → VPN → Add VPN Configuration
+                </div>
+                <ol>
+                    <li>Click the network icon in the system tray</li>
+                    <li>Select <strong>Settings</strong> or <strong>Network Settings</strong></li>
+                    <li>Navigate to the <strong>Network</strong> or <strong>VPN</strong> tab</li>
+                    <li>Click the <strong>+</strong> button to add a new VPN connection</li>
+                    <li>Select <strong>WireGuard</strong> from the connection type dropdown</li>
+                </ol>
+            </div>
+
+            <div class="gui-instruction">
+                <h4>Step 2: Import Configuration</h4>
+                <ol>
+                    <li>In the WireGuard configuration dialog, click <strong>Import from file</strong></li>
+                    <li>Browse to and select your <code>wg-import.conf</code> file</li>
+                    <li>Review the imported settings</li>
+                    <li>Click <strong>Add</strong> to save the configuration</li>
+                </ol>
+            </div>
+
+            <div class="gui-instruction">
+                <h4>Step 3: Connect to VPN</h4>
+                <ol>
+                    <li>Return to the Network settings</li>
+                    <li>Find your new WireGuard connection in the VPN list</li>
+                    <li>Toggle the switch to <strong>ON</strong> to connect</li>
+                    <li>The connection status should show as "Connected"</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>Common Issues</h2>
+
+            <div class="alert alert-warning">
+                <strong>Permission Denied:</strong> Ensure you're running commands with sudo and that the configuration file permissions are correct (600).
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Interface Already Exists:</strong> If wg0 is already in use, change the interface name in the configuration file and commands.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>DNS Issues:</strong> Some distributions may require additional DNS configuration. Check <code>/etc/resolv.conf</code> or your network manager settings.
+            </div>
+
+            <p>For more detailed troubleshooting, see the <a href="../troubleshooting.html">Troubleshooting Guide</a>.</p>
+        </section>
+
+        <section id="distribution-specific">
+            <h2>Distribution-Specific Notes</h2>
+
+            <h3>Ubuntu</h3>
+            <ul>
+                <li>WireGuard is available in Ubuntu 18.04+ by default</li>
+                <li>For older versions, use the official PPA: <code>sudo add-apt-repository ppa:wireguard/wireguard</code></li>
+            </ul>
+
+            <h3>CentOS/RHEL</h3>
+            <ul>
+                <li>Requires EPEL repository for some versions</li>
+                <li>Consider using ELRepo for newer kernel versions</li>
+            </ul>
+
+            <h3>Arch Linux</h3>
+            <ul>
+                <li>WireGuard is in the official repositories</li>
+                <li>Consider using <code>wireguard-dkms</code> for custom kernels</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Harmony SASE WireGuard Config Converter Documentation</p>
+        <p><a href="https://github.com/sst/opencode">View on GitHub</a></p>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            const sidebar = document.querySelector('.nav-sidebar');
+            const overlay = document.querySelector('.nav-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

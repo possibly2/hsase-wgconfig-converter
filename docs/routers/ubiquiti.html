@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubiquiti WireGuard Setup - Harmony SASE Config Converter</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+    <!-- Navigation Toggle for Mobile -->
+    <button class="nav-toggle" onclick="toggleNav()">☰ Menu</button>
+    <div class="nav-overlay" onclick="toggleNav()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="nav-sidebar">
+        <h2>📚 Harmony SASE WireGuard Config Usage Guide</h2>
+        <ul>
+            <li><a href="../index.html">🏠 Overview</a></li>
+            <li><strong>💻 Desktop Platforms</strong>
+                <ul>
+                    <li><a href="../platforms/linux.html">🐧 Linux</a></li>
+                    <li><a href="../platforms/macos.html">🍎 macOS</a></li>
+                    <li><a href="../platforms/windows.html">🪟 Windows</a></li>
+                </ul>
+            </li>
+            <li><strong>📱 Mobile Platforms</strong>
+                <ul>
+                    <li><a href="../platforms/ios.html">🍎 iOS</a></li>
+                    <li><a href="../platforms/android.html">🤖 Android</a></li>
+                </ul>
+            </li>
+            <li><strong>🛠️ Router/Firewall</strong>
+                <ul>
+                    <li><a href="openwrt.html">OpenWRT</a></li>
+                    <li><a href="pfsense.html">pfSense</a></li>
+                    <li><a href="ubiquiti.html" class="current">Ubiquiti</a></li>
+                    <li><a href="mikrotik.html">MikroTik</a></li>
+                </ul>
+            </li>
+             <li><a href="../troubleshooting.html">🔧 Troubleshooting</a></li>
+             <li><a href="../security.html">🔒 Security</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="content-header">
+            <h1>Ubiquiti WireGuard Setup Guide</h1>
+            <p class="breadcrumbs">
+                <a href="../index.html">Home</a> <span>></span>
+                <a href="ubiquiti.html">Routers</a> <span>></span>
+                Ubiquiti
+            </p>
+        </header>
+
+        <section id="overview">
+            <h2>Overview</h2>
+            <p>This guide covers WireGuard setup on Ubiquiti routers including EdgeRouter, UniFi Security Gateway, and UniFi Dream Router. Ubiquiti devices provide excellent WireGuard support through EdgeOS command-line interface and UniFi controller.</p>
+
+            <div class="alert alert-info">
+                <strong>Requirements:</strong> EdgeOS v2.0+ or UniFi OS 1.0+ with WireGuard support. Check your device model compatibility.
+            </div>
+        </section>
+
+        <section id="edgeos-setup">
+            <h2>EdgeOS (EdgeRouter) Setup</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Access Command Line</h3>
+                <p>Connect to your EdgeRouter via SSH:</p>
+
+                <div class="command-block">ssh ubnt@[router-ip]
+# Default password: ubnt</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Enter Configuration Mode</h3>
+                <div class="command-block">configure</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Create WireGuard Interface</h3>
+                <p>Create the WireGuard interface with settings from your Harmony SASE config:</p>
+
+                <div class="command-block">set interfaces wireguard wg0 address [from wg-import.conf Address]
+set interfaces wireguard wg0 listen-port 51820
+set interfaces wireguard wg0 route-allowed-ips true
+set interfaces wireguard wg0 private-key [from wg-import.conf PrivateKey]</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 4: Configure Peer</h3>
+                <div class="command-block">set interfaces wireguard wg0 peer [peer-name] endpoint [from wg-import.conf Endpoint]
+set interfaces wireguard wg0 peer [peer-name] public-key [from wg-import.conf PublicKey]
+set interfaces wireguard wg0 peer [peer-name] allowed-ips [from wg-import.conf AllowedIPs]
+set interfaces wireguard wg0 peer [peer-name] persistent-keepalive [from wg-import.conf PersistentKeepalive]</div>
+
+                <p>Replace <code>[peer-name]</code> with a descriptive name like "hsase-server".</p>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 5: Configure Firewall</h3>
+                <div class="command-block">set firewall name WAN_LOCAL rule 10 action accept
+set firewall name WAN_LOCAL rule 10 protocol udp
+set firewall name WAN_LOCAL rule 10 destination port 51820
+set firewall name WAN_LOCAL rule 10 description "WireGuard"</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 6: Commit and Save</h3>
+                <div class="command-block">commit
+save
+exit</div>
+            </div>
+        </section>
+
+        <section id="unifi-setup">
+            <h2>UniFi OS (UDM, UXG) Setup</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Access UniFi Controller</h3>
+                <p>Log into your UniFi Network application or web interface.</p>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Enable WireGuard</h3>
+                <div class="gui-instruction">
+                    <h4>Network Settings</h4>
+                    <ol>
+                        <li>Go to <strong>Settings → Networks</strong></li>
+                        <li>Click <strong>Create New Network</strong></li>
+                        <li>Select <strong>WireGuard</strong> as the network type</li>
+                        <li>Configure basic settings</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Configure WireGuard Settings</h3>
+                <p>Use the settings from your Harmony SASE-generated configuration:</p>
+
+                <div class="command-block">Name: Harmony SASE VPN
+Purpose: Site-to-Site
+Local IP: [from wg-import.conf Address]
+Private Key: [from wg-import.conf PrivateKey]
+Listen Port: 51820</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 4: Add Peer</h3>
+                <div class="gui-instruction">
+                    <h4>Peer Configuration</h4>
+                    <ol>
+                        <li>In the WireGuard network settings, go to <strong>Peers</strong> tab</li>
+                        <li>Click <strong>Add Peer</strong></li>
+                        <li>Enter peer details</li>
+                    </ol>
+                </div>
+
+                <div class="command-block">Name: Harmony SASE
+Public Key: [from wg-import.conf PublicKey]
+Endpoint: [from wg-import.conf Endpoint]
+Allowed IPs: [from wg-import.conf AllowedIPs]
+Keep Alive: [from wg-import.conf PersistentKeepalive]</div>
+            </div>
+        </section>
+
+        <section id="verification">
+            <h2>Verification and Testing</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Check Interface Status</h3>
+                <div class="command-block"># EdgeOS
+show interfaces wireguard wg0
+
+# UniFi OS - check in Network application</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Verify Connectivity</h3>
+                <div class="command-block"># Test connection to remote endpoint
+ping [remote IP]
+
+# Check WireGuard status
+wg show</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Monitor Traffic</h3>
+                <p>Use the UniFi controller or EdgeOS commands to monitor VPN traffic and connection status.</p>
+            </div>
+        </section>
+
+        <section id="routing">
+            <h2>Routing Configuration</h2>
+
+            <h3>Site-to-Site VPN</h3>
+            <p>For connecting multiple sites:</p>
+            <ul>
+                <li>Configure allowed IPs to include remote network ranges</li>
+                <li>Set up static routes if needed</li>
+                <li>Ensure firewall policies allow traffic between sites</li>
+            </ul>
+
+            <h3>Client VPN</h3>
+            <p>For remote client access:</p>
+            <ul>
+                <li>Use 0.0.0.0/0 for allowed IPs to route all traffic</li>
+                <li>Configure DNS settings for clients</li>
+                <li>Set up split tunneling if needed</li>
+            </ul>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>Common Issues</h2>
+
+            <div class="alert alert-warning">
+                <strong>EdgeOS Version Too Old:</strong> Upgrade to EdgeOS v2.0+ for WireGuard support. Check with <code>show version</code>.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Firewall Blocking:</strong> Ensure WAN_LOCAL rules allow UDP traffic on the WireGuard port.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Key Format Issues:</strong> Verify private and public keys are in correct base64 format without extra characters.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>UniFi Adoption Issues:</strong> For UDM/UXG, ensure the device is properly adopted by the UniFi controller.
+            </div>
+
+            <p>For more detailed troubleshooting, see the <a href="../troubleshooting.html">Troubleshooting Guide</a>.</p>
+        </section>
+
+        <section id="performance">
+            <h2>Performance Optimization</h2>
+
+            <h3>Hardware Considerations</h3>
+            <ul>
+                <li>WireGuard is CPU-intensive on EdgeRouter devices</li>
+                <li>Consider hardware upgrades for high-throughput VPNs</li>
+                <li>Monitor CPU usage during VPN operation</li>
+            </ul>
+
+            <h3>Configuration Tuning</h3>
+            <ul>
+                <li>Adjust MTU settings if experiencing fragmentation</li>
+                <li>Use appropriate keepalive intervals</li>
+                <li>Consider QoS settings for VPN traffic prioritization</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Harmony SASE WireGuard Config Converter Documentation</p>
+        <p><a href="https://github.com/sst/opencode">View on GitHub</a></p>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            const sidebar = document.querySelector('.nav-sidebar');
+            const overlay = document.querySelector('.nav-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

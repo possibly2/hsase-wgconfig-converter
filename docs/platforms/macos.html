@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>macOS WireGuard Setup - Harmony SASE Config Converter</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+    <!-- Navigation Toggle for Mobile -->
+    <button class="nav-toggle" onclick="toggleNav()">☰ Menu</button>
+    <div class="nav-overlay" onclick="toggleNav()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="nav-sidebar">
+        <h2>📚 Harmony SASE WireGuard Config Usage Guide</h2>
+        <ul>
+            <li><a href="../index.html">🏠 Overview</a></li>
+            <li><strong>💻 Desktop Platforms</strong>
+                <ul>
+                    <li><a href="linux.html">🐧 Linux</a></li>
+                    <li><a href="macos.html" class="current">🍎 macOS</a></li>
+                    <li><a href="windows.html">🪟 Windows</a></li>
+                </ul>
+            </li>
+            <li><strong>📱 Mobile Platforms</strong>
+                <ul>
+                    <li><a href="ios.html">🍎 iOS</a></li>
+                    <li><a href="android.html">🤖 Android</a></li>
+                </ul>
+            </li>
+            <li><strong>🛠️ Router/Firewall</strong>
+                <ul>
+                    <li><a href="../routers/openwrt.html">OpenWRT</a></li>
+                    <li><a href="../routers/pfsense.html">pfSense</a></li>
+                    <li><a href="../routers/ubiquiti.html">Ubiquiti</a></li>
+                    <li><a href="../routers/mikrotik.html">MikroTik</a></li>
+                </ul>
+            </li>
+             <li><a href="../troubleshooting.html">🔧 Troubleshooting</a></li>
+             <li><a href="../security.html">🔒 Security</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="content-header">
+            <h1>macOS WireGuard Setup Guide</h1>
+            <p class="breadcrumbs">
+                <a href="../index.html">Home</a> <span>></span>
+                <a href="macos.html">Platforms</a> <span>></span>
+                macOS
+            </p>
+        </header>
+
+        <section id="overview">
+            <h2>Overview</h2>
+            <p>This guide covers WireGuard setup on macOS using the official WireGuard macOS client. The process involves downloading the client, importing your configuration, and managing the VPN connection.</p>
+
+            <div class="alert alert-info">
+                <strong>Compatibility:</strong> macOS 10.14 (Mojave) or later required. For older versions, consider using a Linux VM or alternative VPN solutions.
+            </div>
+        </section>
+
+        <section id="installation">
+            <h2>Installation</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Download WireGuard</h3>
+                <p>Visit the official WireGuard website to download the macOS client:</p>
+                <ul>
+                    <li>Go to <a href="https://www.wireguard.com/install/" target="_blank">wireguard.com/install</a></li>
+                    <li>Download the macOS version</li>
+                    <li>Open the downloaded .dmg file</li>
+                </ul>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Install the Application</h3>
+                <div class="gui-instruction">
+                    <h4>Installation Process</h4>
+                    <ol>
+                        <li>Double-click the WireGuard icon in the mounted disk image</li>
+                        <li>Drag the WireGuard application to your Applications folder</li>
+                        <li>Eject the disk image</li>
+                        <li>Launch WireGuard from your Applications folder</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Grant Permissions</h3>
+                <p>WireGuard requires system permissions to create network interfaces:</p>
+                <div class="gui-instruction">
+                    <h4>System Extension Approval</h4>
+                    <div class="gui-path">
+                        System Settings → Privacy & Security → General
+                    </div>
+                    <ol>
+                        <li>When prompted, click <strong>Open System Settings</strong></li>
+                        <li>Navigate to <strong>Privacy & Security</strong></li>
+                        <li>Scroll down to <strong>General</strong> section</li>
+                        <li>Click <strong>Allow</strong> next to "WireGuard" system software</li>
+                        <li>Restart your Mac if prompted</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="configuration">
+            <h2>Configuration Import</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Launch WireGuard</h3>
+                <p>Open the WireGuard application from your Applications folder or Dock.</p>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Import Configuration</h3>
+                <div class="gui-instruction">
+                    <h4>Import Process</h4>
+                    <ol>
+                        <li>In the WireGuard application window, click the <strong>+</strong> button</li>
+                        <li>Select <strong>Import tunnel(s) from file...</strong></li>
+                        <li>Navigate to your <code>wg-import.conf</code> file</li>
+                        <li>Click <strong>Open</strong> to import the configuration</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Review Configuration</h3>
+                <p>After import, review the tunnel configuration:</p>
+                <ul>
+                    <li>The tunnel name will be based on your configuration file</li>
+                    <li>Check that the interface name, addresses, and endpoints are correct</li>
+                    <li>Verify the public key and allowed IPs settings</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="connection">
+            <h2>Managing Connections</h2>
+
+            <div class="step-by-step">
+                <h3>Connect to VPN</h3>
+                <div class="gui-instruction">
+                    <h4>Activate Tunnel</h4>
+                    <ol>
+                        <li>In the WireGuard application, locate your imported tunnel</li>
+                        <li>Click the <strong>Activate</strong> button (or toggle switch)</li>
+                        <li>The status should change to "Active" with a green indicator</li>
+                        <li>Check the data transfer indicators to confirm connectivity</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Disconnect from VPN</h3>
+                <div class="gui-instruction">
+                    <h4>Deactivate Tunnel</h4>
+                    <ol>
+                        <li>Click the <strong>Deactivate</strong> button for your tunnel</li>
+                        <li>The status will change to "Inactive"</li>
+                        <li>Network traffic will return to your normal connection</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>View Connection Details</h3>
+                <div class="gui-instruction">
+                    <h4>Status Information</h4>
+                    <ol>
+                        <li>Click on your active tunnel name</li>
+                        <li>View real-time statistics including data transferred</li>
+                        <li>Check the latest handshake time</li>
+                        <li>Review endpoint and allowed IPs information</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="startup">
+            <h2>Auto-start Configuration</h2>
+
+            <div class="step-by-step">
+                <h3>Enable Auto-connect</h3>
+                <div class="gui-instruction">
+                    <h4>Startup Settings</h4>
+                    <ol>
+                        <li>Right-click on your tunnel name in WireGuard</li>
+                        <li>Select <strong>Settings...</strong> from the context menu</li>
+                        <li>Check <strong>Connect automatically on launch</strong></li>
+                        <li>Optionally check <strong>Connect on system startup</strong></li>
+                        <li>Click <strong>OK</strong> to save settings</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu-bar">
+            <h2>Menu Bar Control</h2>
+            <p>WireGuard provides a menu bar icon for quick access:</p>
+
+            <div class="gui-instruction">
+                <h4>Menu Bar Access</h4>
+                <ol>
+                    <li>Look for the WireGuard icon in your menu bar (wire mesh icon)</li>
+                    <li>Click the icon to see available tunnels</li>
+                    <li>Click a tunnel name to toggle its connection state</li>
+                    <li>Use <strong>Show WireGuard</strong> to open the main application</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>Common Issues</h2>
+
+            <div class="alert alert-warning">
+                <strong>System Extension Blocked:</strong> If WireGuard cannot create the network interface, check System Settings > Privacy & Security and approve the system extension.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Permission Denied:</strong> Ensure WireGuard has been granted the necessary permissions during installation.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>DNS Issues:</strong> If DNS resolution fails, check your DNS settings in System Settings > Network > Advanced > DNS.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Firewall Blocking:</strong> macOS firewall may interfere. Check System Settings > Network > Firewall.
+            </div>
+
+            <p>For more detailed troubleshooting, see the <a href="../troubleshooting.html">Troubleshooting Guide</a>.</p>
+        </section>
+
+        <section id="advanced">
+            <h2>Advanced Configuration</h2>
+
+            <h3>Multiple Tunnels</h3>
+            <p>You can import multiple WireGuard configurations:</p>
+            <ul>
+                <li>Repeat the import process for each configuration file</li>
+                <li>Each tunnel will appear as a separate entry</li>
+                <li>You can activate multiple tunnels simultaneously if needed</li>
+            </ul>
+
+            <h3>Command Line Control</h3>
+            <p>For automation, use the command line:</p>
+            <div class="command-block">wg-quick up /path/to/config.conf
+wg-quick down /path/to/config.conf</div>
+
+            <h3>Configuration Editing</h3>
+            <div class="gui-instruction">
+                <h4>Edit Tunnel Settings</h4>
+                <ol>
+                    <li>Right-click on a tunnel name</li>
+                    <li>Select <strong>Edit...</strong></li>
+                    <li>Modify settings as needed</li>
+                    <li>Click <strong>Save</strong> to apply changes</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Harmony SASE WireGuard Config Converter Documentation</p>
+        <p><a href="https://github.com/sst/opencode">View on GitHub</a></p>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            const sidebar = document.querySelector('.nav-sidebar');
+            const overlay = document.querySelector('.nav-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android WireGuard Setup - Harmony SASE Config Converter</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+    <!-- Navigation Toggle for Mobile -->
+    <button class="nav-toggle" onclick="toggleNav()">☰ Menu</button>
+    <div class="nav-overlay" onclick="toggleNav()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="nav-sidebar">
+        <h2>📚 Harmony SASE WireGuard Config Usage Guide</h2>
+        <ul>
+            <li><a href="../index.html">🏠 Overview</a></li>
+            <li><strong>💻 Desktop Platforms</strong>
+                <ul>
+                    <li><a href="linux.html">🐧 Linux</a></li>
+                    <li><a href="macos.html">🍎 macOS</a></li>
+                    <li><a href="windows.html">🪟 Windows</a></li>
+                </ul>
+            </li>
+            <li><strong>📱 Mobile Platforms</strong>
+                <ul>
+                    <li><a href="ios.html">🍎 iOS</a></li>
+                    <li><a href="android.html" class="current">🤖 Android</a></li>
+                </ul>
+            </li>
+            <li><strong>🛠️ Router/Firewall</strong>
+                <ul>
+                    <li><a href="../routers/openwrt.html">OpenWRT</a></li>
+                    <li><a href="../routers/pfsense.html">pfSense</a></li>
+                    <li><a href="../routers/ubiquiti.html">Ubiquiti</a></li>
+                    <li><a href="../routers/mikrotik.html">MikroTik</a></li>
+                </ul>
+            </li>
+             <li><a href="../troubleshooting.html">🔧 Troubleshooting</a></li>
+             <li><a href="../security.html">🔒 Security</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="content-header">
+            <h1>Android WireGuard Setup Guide</h1>
+            <p class="breadcrumbs">
+                <a href="../index.html">Home</a> <span>></span>
+                <a href="android.html">Platforms</a> <span>></span>
+                Android
+            </p>
+        </header>
+
+        <section id="overview">
+            <h2>Overview</h2>
+            <p>This guide covers WireGuard setup on Android devices using the official WireGuard app. Android offers excellent QR code scanning capabilities, making mobile import very straightforward.</p>
+
+            <div class="alert alert-info">
+                <strong>Requirements:</strong> Android 5.0 (API level 21) or later. The WireGuard app is available on Google Play Store.
+            </div>
+        </section>
+
+        <section id="installation">
+            <h2>Installation</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Install WireGuard App</h3>
+                <div class="gui-instruction">
+                    <h4>Google Play Store Installation</h4>
+                    <ol>
+                        <li>Open the <strong>Google Play Store</strong> app</li>
+                        <li>Search for <strong>"WireGuard"</strong></li>
+                        <li>Find the official app by "WireGuard" (not third-party apps)</li>
+                        <li>Tap <strong>Install</strong></li>
+                        <li>Grant any requested permissions</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Grant Permissions</h3>
+                <p>The WireGuard app requires VPN permissions:</p>
+                <div class="gui-instruction">
+                    <h4>VPN Permission Setup</h4>
+                    <ol>
+                        <li>When you first open WireGuard, tap <strong>OK</strong> on the VPN permission prompt</li>
+                        <li>In the system VPN prompt, tap <strong>OK</strong> or <strong>Allow</strong></li>
+                        <li>If prompted, enter your device PIN/pattern/password</li>
+                        <li>The app will be granted VPN configuration permissions</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="qr-import">
+            <h2>QR Code Import (Recommended)</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Generate QR Code</h3>
+                <p>On your computer, generate a QR code from your configuration:</p>
+
+                <div class="command-block">./hsase-script-to-wgcfg.sh --qr-code android-config.png < config.txt</div>
+
+                <p>Or display directly in terminal:</p>
+                <div class="command-block">./hsase-script-to-wgcfg.sh --qr-terminal < config.txt</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Transfer QR Code to Android Device</h3>
+                <p>Get the QR code to your Android device:</p>
+                <ul>
+                    <li><strong>Email/Gmail:</strong> Send the PNG file as an attachment</li>
+                    <li><strong>Google Drive/Dropbox:</strong> Upload and access on Android</li>
+                    <li><strong>Bluetooth/NFC:</strong> Transfer from nearby device</li>
+                    <li><strong>Terminal Display:</strong> If using terminal QR, have the computer display ready</li>
+                    <li><strong>Screen Sharing:</strong> Use Android's screen mirroring to display computer screen</li>
+                </ul>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Scan QR Code</h3>
+                <div class="gui-instruction">
+                    <h4>Import Process</h4>
+                    <ol>
+                        <li>Open the <strong>WireGuard</strong> app on your Android device</li>
+                        <li>Tap the <strong>+</strong> (plus) button or <strong>Add tunnel</strong></li>
+                        <li>Select <strong>Scan QR code</strong> from the menu</li>
+                        <li>Allow camera access if prompted</li>
+                        <li>Point your camera at the QR code on your computer screen or printed image</li>
+                        <li>Hold steady until the code is recognized</li>
+                        <li>The configuration will be automatically imported and named</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="qr-scanning-example">
+                <img src="../images/test-qr.png" alt="QR Code Scanning on Android Device" loading="lazy">
+                <p class="caption">Scan the QR code generated by the Harmony SASE converter in the WireGuard Android app</p>
+            </div>
+
+            <div class="alert alert-success">
+                <strong>Success:</strong> The tunnel will appear in your WireGuard app with a default name. You can rename it by tapping the pencil icon.
+            </div>
+        </section>
+
+        <section id="file-import">
+            <h2>File Import Methods</h2>
+
+            <div class="step-by-step">
+                <h3>Import from File</h3>
+                <div class="gui-instruction">
+                    <h4>File Import Process</h4>
+                    <ol>
+                        <li>Transfer your <code>wg-import.conf</code> file to your Android device</li>
+                        <li>Open the <strong>WireGuard</strong> app</li>
+                        <li>Tap <strong>Add tunnel</strong> → <strong>Import from file or archive</strong></li>
+                        <li>Navigate to your configuration file</li>
+                        <li>Select the file and tap <strong>Import</strong></li>
+                        <li>The tunnel will be added to your list</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Import from Clipboard</h3>
+                <div class="gui-instruction">
+                    <h4>Clipboard Import</h4>
+                    <ol>
+                        <li>Copy the entire WireGuard configuration text to your clipboard</li>
+                        <li>Open the <strong>WireGuard</strong> app</li>
+                        <li>Tap <strong>Add tunnel</strong> → <strong>Import from clipboard</strong></li>
+                        <li>The configuration will be imported automatically</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Manual Configuration</h3>
+                <div class="gui-instruction">
+                    <h4>Create from Scratch</h4>
+                    <ol>
+                        <li>Open WireGuard and tap <strong>Add tunnel</strong></li>
+                        <li>Select <strong>Create from scratch</strong></li>
+                        <li>Enter a name for your tunnel</li>
+                        <li>Fill in the interface settings (private key, addresses, DNS)</li>
+                        <li>Add peer information (public key, endpoint, allowed IPs)</li>
+                        <li>Tap <strong>Save</strong> to create the tunnel</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="connection">
+            <h2>Managing Connections</h2>
+
+            <div class="step-by-step">
+                <h3>Connect to VPN</h3>
+                <div class="gui-instruction">
+                    <h4>Activate Tunnel</h4>
+                    <ol>
+                        <li>Open the <strong>WireGuard</strong> app</li>
+                        <li>Find your tunnel in the list</li>
+                        <li>Tap the toggle switch next to the tunnel name</li>
+                        <li>The switch will turn blue and show connection status</li>
+                        <li>You'll see data transfer statistics (RX/TX)</li>
+                        <li>A persistent notification will show the VPN is active</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Disconnect from VPN</h3>
+                <div class="gui-instruction">
+                    <h4>Deactivate Tunnel</h4>
+                    <ol>
+                        <li>Tap the blue toggle switch again</li>
+                        <li>The connection will be deactivated</li>
+                        <li>The switch will turn gray</li>
+                        <li>The VPN notification will disappear</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Quick Settings Tile</h3>
+                <div class="gui-instruction">
+                    <h4>Add VPN Tile</h4>
+                    <ol>
+                        <li>Swipe down from the top of the screen to open Quick Settings</li>
+                        <li>Tap the pencil icon to edit Quick Settings</li>
+                        <li>Find <strong>VPN</strong> in the available tiles</li>
+                        <li>Drag it to your active tiles</li>
+                        <li>Tap the back arrow to save</li>
+                        <li>Now you can toggle VPN from Quick Settings</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="always-on">
+            <h2>Always-On VPN</h2>
+
+            <div class="step-by-step">
+                <h3>Enable Always-On VPN</h3>
+                <div class="gui-instruction">
+                    <h4>Always-On Configuration</h4>
+                    <div class="gui-path">
+                        Settings → Network & internet → Advanced → VPN → WireGuard
+                    </div>
+                    <ol>
+                        <li>Open <strong>Settings</strong> app</li>
+                        <li>Tap <strong>Network & internet</strong></li>
+                        <li>Tap <strong>Advanced</strong> or scroll down</li>
+                        <li>Tap <strong>VPN</strong></li>
+                        <li>Find your WireGuard tunnel and tap the gear icon</li>
+                        <li>Enable <strong>Always-on VPN</strong></li>
+                        <li>Optionally enable <strong>Block connections without VPN</strong></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Always-On Warning:</strong> This setting will automatically connect to VPN whenever possible. Ensure your VPN server is reliable to avoid connectivity issues.
+            </div>
+        </section>
+
+        <section id="status">
+            <h2>Connection Status & Logs</h2>
+
+            <div class="step-by-step">
+                <h3>View Connection Details</h3>
+                <div class="gui-instruction">
+                    <h4>Status Information</h4>
+                    <ol>
+                        <li>In the WireGuard app, tap on your active tunnel</li>
+                        <li>View real-time data transfer statistics</li>
+                        <li>Check the latest handshake time</li>
+                        <li>Review endpoint and allowed IPs information</li>
+                        <li>Tap <strong>Logs</strong> to see connection history</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="multiple-tunnels">
+            <h2>Multiple Tunnels</h2>
+            <p>Android WireGuard supports multiple VPN configurations:</p>
+
+            <ul>
+                <li>Import multiple configurations using different QR codes or files</li>
+                <li>Each tunnel appears as a separate entry in the app</li>
+                <li>Only one tunnel can be active at a time</li>
+                <li>Use different tunnels for different networks or purposes</li>
+                <li>Switch between tunnels by toggling them on/off</li>
+            </ul>
+
+            <div class="gui-instruction">
+                <h4>Organize Tunnels</h4>
+                <ol>
+                    <li>Long-press on a tunnel name to enter selection mode</li>
+                    <li>Select multiple tunnels if needed</li>
+                    <li>Use the menu options to delete, export, or rename tunnels</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="battery">
+            <h2>Battery Optimization</h2>
+
+            <div class="step-by-step">
+                <h3>Disable Battery Optimization</h3>
+                <div class="gui-instruction">
+                    <h4>Battery Settings</h4>
+                    <div class="gui-path">
+                        Settings → Apps → WireGuard → Battery
+                    </div>
+                    <ol>
+                        <li>Open <strong>Settings</strong> → <strong>Apps</strong></li>
+                        <li>Find and tap <strong>WireGuard</strong></li>
+                        <li>Tap <strong>Battery</strong></li>
+                        <li>Select <strong>Don't optimize</strong> or <strong>Unrestricted</strong></li>
+                        <li>This prevents Android from killing the VPN when the screen is off</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>Common Issues</h2>
+
+            <div class="alert alert-warning">
+                <strong>QR Code Not Scanning:</strong> Ensure good lighting and hold the camera steady. Clean your camera lens. Try different distances from the QR code.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Camera Permission Denied:</strong> Go to Settings → Apps → WireGuard → Permissions and enable Camera access.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>VPN Permission Denied:</strong> Ensure WireGuard is allowed to create VPN connections in Android settings.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Connection Drops:</strong> Check battery optimization settings and ensure "Always-on VPN" is configured correctly.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>DNS Issues:</strong> If DNS resolution fails, check your DNS settings in the tunnel configuration.
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>App Crashes:</strong> Clear app cache and data, or reinstall the WireGuard app.
+            </div>
+
+            <p>For more detailed troubleshooting, see the <a href="../troubleshooting.html">Troubleshooting Guide</a>.</p>
+        </section>
+
+        <section id="security">
+            <h2>Security Considerations</h2>
+
+            <div class="alert alert-info">
+                <strong>QR Code Security:</strong> QR codes contain sensitive private key information. Only scan QR codes from trusted sources and ensure no one else can see them.
+            </div>
+
+            <div class="alert alert-info">
+                <strong>File Security:</strong> Delete configuration files from your device after successful import to prevent unauthorized access.
+            </div>
+
+            <div class="alert alert-info">
+                <strong>Screen Lock:</strong> Android automatically protects VPN settings with your device PIN, pattern, or biometric authentication.
+            </div>
+
+            <div class="alert alert-info">
+                <strong>Leak Protection:</strong> Enable "Block connections without VPN" in Always-on VPN settings to prevent data leaks.
+            </div>
+        </section>
+
+        <section id="advanced">
+            <h2>Advanced Configuration</h2>
+
+            <h3>Edit Tunnel Settings</h3>
+            <div class="gui-instruction">
+                <h4>Modify Configuration</h4>
+                <ol>
+                    <li>In the WireGuard app, tap the pencil icon next to a tunnel</li>
+                    <li>Edit interface settings (addresses, DNS, MTU)</li>
+                    <li>Modify peer settings (endpoint, allowed IPs, keepalive)</li>
+                    <li>Tap the checkmark to save changes</li>
+                </ol>
+            </div>
+
+            <h3>Export Configuration</h3>
+            <div class="gui-instruction">
+                <h4>Export Process</h4>
+                <ol>
+                    <li>Long-press on a tunnel name</li>
+                    <li>Select <strong>Export</strong> from the menu</li>
+                    <li>Choose export format (QR code, file, or clipboard)</li>
+                    <li>Share via available Android sharing options</li>
+                </ol>
+            </div>
+
+            <h3>Kernel Module</h3>
+            <p>For better performance on rooted devices:</p>
+            <div class="gui-instruction">
+                <h4>Enable Kernel Module</h4>
+                <ol>
+                    <li>Open WireGuard app settings (three dots → Settings)</li>
+                    <li>Enable <strong>Use kernel module</strong> if available</li>
+                    <li>This requires a rooted device with WireGuard kernel module</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Harmony SASE WireGuard Config Converter Documentation</p>
+        <p><a href="https://github.com/sst/opencode">View on GitHub</a></p>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            const sidebar = document.querySelector('.nav-sidebar');
+            const overlay = document.querySelector('.nav-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

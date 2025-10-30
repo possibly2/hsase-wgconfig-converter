@@ -1,0 +1,182 @@
+/* Print Styles for WireGuard Documentation */
+
+/* Hide navigation and interactive elements */
+.nav-sidebar,
+.nav-toggle,
+.nav-overlay,
+.search-container,
+.btn,
+.search-results {
+  display: none !important;
+}
+
+/* Reset main content layout */
+.main-content {
+  margin-left: 0 !important;
+  padding: 0 !important;
+}
+
+body {
+  font-size: 12pt;
+  line-height: 1.4;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Typography adjustments for print */
+h1 {
+  font-size: 24pt;
+  page-break-after: avoid;
+}
+
+h2 {
+  font-size: 18pt;
+  page-break-after: avoid;
+  margin-top: 24pt;
+}
+
+h3 {
+  font-size: 14pt;
+  page-break-after: avoid;
+  margin-top: 18pt;
+}
+
+h4 {
+  font-size: 12pt;
+  page-break-after: avoid;
+  margin-top: 12pt;
+}
+
+/* Code blocks */
+.command-block {
+  background: white !important;
+  border: 1px solid black !important;
+  padding: 8pt;
+  font-size: 10pt;
+  page-break-inside: avoid;
+  margin: 8pt 0;
+}
+
+.command-block::before {
+  content: "$ " !important;
+  color: black !important;
+}
+
+/* GUI instructions */
+.gui-instruction {
+  background: white !important;
+  border: 1px solid black !important;
+  padding: 8pt;
+  page-break-inside: avoid;
+  margin: 8pt 0;
+}
+
+.gui-path {
+  color: black !important;
+  border-bottom: 1px solid black;
+  padding-bottom: 4pt;
+  margin-bottom: 8pt;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12pt 0;
+  page-break-inside: avoid;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 6pt;
+  font-size: 10pt;
+}
+
+th {
+  background: white !important;
+  font-weight: bold;
+}
+
+/* Lists */
+ul, ol {
+  margin-bottom: 8pt;
+}
+
+li {
+  margin-bottom: 4pt;
+}
+
+/* Links */
+a {
+  color: black !important;
+  text-decoration: underline !important;
+}
+
+a[href^="http"]:after {
+  content: " (" attr(href) ")";
+  font-size: 10pt;
+  color: #666;
+}
+
+/* Page breaks */
+.step-by-step,
+.alert,
+.platform-card {
+  page-break-inside: avoid;
+}
+
+/* Ensure proper page breaks */
+.content-header {
+  page-break-after: avoid;
+}
+
+.platform-grid {
+  display: block !important;
+}
+
+.platform-card {
+  break-inside: avoid;
+  margin-bottom: 12pt;
+  border: 1px solid black !important;
+  padding: 8pt;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid black;
+  margin-top: 24pt;
+  padding-top: 12pt;
+  text-align: center;
+  font-size: 10pt;
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+  font-size: 10pt;
+  margin-bottom: 12pt;
+}
+
+/* Ensure all colors are print-friendly */
+.alert-info,
+.alert-warning,
+.alert-success,
+.alert-error {
+  border: 1px solid black !important;
+  background: white !important;
+  color: black !important;
+}
+
+/* Menu sequences */
+.menu-sequence {
+  background: black !important;
+  color: white !important;
+  border: 1px solid black;
+}
+
+/* Step numbers */
+.step-number {
+  background: black !important;
+  color: white !important;
+  border: 1px solid black;
+}

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WireGuard Security Guide - Harmony SASE Config Converter</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+    <!-- Navigation Toggle for Mobile -->
+    <button class="nav-toggle" onclick="toggleNav()">☰ Menu</button>
+    <div class="nav-overlay" onclick="toggleNav()></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="nav-sidebar">
+        <h2>📚 Harmony SASE WireGuard Config Usage Guide</h2>
+        <ul>
+            <li><a href="index.html">🏠 Overview</a></li>
+            <li><strong>💻 Desktop Platforms</strong>
+                <ul>
+                    <li><a href="platforms/linux.html">🐧 Linux</a></li>
+                    <li><a href="platforms/macos.html">🍎 macOS</a></li>
+                    <li><a href="platforms/windows.html">🪟 Windows</a></li>
+                </ul>
+            </li>
+            <li><strong>📱 Mobile Platforms</strong>
+                <ul>
+                    <li><a href="platforms/ios.html">🍎 iOS</a></li>
+                    <li><a href="platforms/android.html">🤖 Android</a></li>
+                </ul>
+            </li>
+            <li><strong>🛠️ Router/Firewall</strong>
+                <ul>
+                    <li><a href="routers/openwrt.html">OpenWRT</a></li>
+                    <li><a href="routers/pfsense.html">pfSense</a></li>
+                    <li><a href="routers/ubiquiti.html">Ubiquiti</a></li>
+                    <li><a href="routers/mikrotik.html">MikroTik</a></li>
+                </ul>
+            </li>
+             <li><a href="troubleshooting.html">🔧 Troubleshooting</a></li>
+             <li><a href="security.html" class="current">🔒 Security</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="content-header">
+            <h1>WireGuard Security Best Practices</h1>
+            <p class="breadcrumbs">
+                <a href="index.html">Home</a> <span>></span>
+                Security
+            </p>
+        </header>
+
+        <section id="overview">
+            <h2>Overview</h2>
+            <p>WireGuard is designed with security as a primary concern, but proper configuration and usage practices are essential to maintain security. This guide covers key security considerations and best practices.</p>
+
+            <div class="alert alert-success">
+                <strong>WireGuard Security Advantages:</strong>
+                <ul>
+                    <li>Uses state-of-the-art cryptography (Curve25519, ChaCha20, Poly1305, BLAKE2)</li>
+                    <li>Small attack surface with minimal code</li>
+                    <li>Perfect forward secrecy</li>
+                    <li>Resistant to many common VPN attacks</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="key-management">
+            <h2>Key Management</h2>
+
+            <div class="step-by-step">
+                <h3>Generate Strong Keys</h3>
+                <p>Always use cryptographically secure key generation:</p>
+
+                <div class="command-block"># Generate private key
+wg genkey
+
+# Derive public key from private key
+echo 'your-private-key' | wg pubkey</div>
+
+                <p><strong>Never:</strong></p>
+                <ul>
+                    <li>Use predictable or reused keys</li>
+                    <li>Share private keys between devices</li>
+                    <li>Use keys from untrusted sources</li>
+                </ul>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Key Rotation</h3>
+                <p>Regularly rotate keys to limit exposure:</p>
+
+                <div class="command-block"># Generate new keypair
+NEW_PRIVATE=$(wg genkey)
+NEW_PUBLIC=$(echo $NEW_PRIVATE | wg pubkey)
+
+# Update configuration
+sed -i "s|PrivateKey = .*|PrivateKey = $NEW_PRIVATE|" wg0.conf
+sed -i "s|PublicKey = .*|PublicKey = $NEW_PUBLIC|" server.conf</div>
+
+                <p><strong>Rotation Frequency:</strong></p>
+                <ul>
+                    <li>High-security environments: Monthly</li>
+                    <li>Standard environments: Quarterly</li>
+                    <li>Personal use: Annually or as needed</li>
+                </ul>
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Key Storage:</strong> Store private keys securely. Use encrypted storage, password managers, or hardware security modules (HSMs) for sensitive deployments.
+            </div>
+        </section>
+
+        <section id="configuration-security">
+            <h2>Configuration Security</h2>
+
+            <h3>Principle of Least Privilege</h3>
+            <ul>
+                <li><strong>AllowedIPs:</strong> Only route necessary traffic through VPN</li>
+                <li><strong>Interface Addresses:</strong> Use minimal required IP ranges</li>
+                <li><strong>Ports:</strong> Use non-standard ports to avoid scanning</li>
+            </ul>
+
+            <h3>Access Controls</h3>
+            <div class="command-block"># Restrictive file permissions
+chmod 600 wg0.conf
+
+# Secure directory permissions
+chmod 700 /etc/wireguard/</div>
+
+            <h3>Network Segmentation</h3>
+            <ul>
+                <li>Use separate WireGuard interfaces for different trust levels</li>
+                <li>Implement firewall rules between VPN segments</li>
+                <li>Consider VLANs or network namespaces for isolation</li>
+            </ul>
+        </section>
+
+        <section id="qr-code-security">
+            <h2>QR Code Security</h2>
+
+            <div class="alert alert-error">
+                <strong>Critical Warning:</strong> QR codes contain your private keys and can be scanned by anyone with camera access. Handle QR codes with extreme care.
+            </div>
+
+            <div class="step-by-step">
+                <h3>Secure QR Code Generation</h3>
+                <ul>
+                    <li>Generate QR codes only on trusted, secure devices</li>
+                    <li>Use the QR code immediately after generation</li>
+                    <li>Delete QR code images after successful import</li>
+                    <li>Never share QR code images via email or cloud storage</li>
+                </ul>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Secure Import Process</h3>
+                <ul>
+                    <li>Scan QR codes only on your personal devices</li>
+                    <li>Ensure no one else can see your screen during scanning</li>
+                    <li>Use device passcodes or biometric authentication</li>
+                    <li>Immediately delete the QR code source after import</li>
+                </ul>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>Alternative to QR Codes:</strong> For sensitive environments, use file-based configuration import instead of QR codes to avoid exposing keys visually.
+            </div>
+        </section>
+
+        <section id="network-security">
+            <h2>Network Security</h2>
+
+            <h3>Firewall Configuration</h3>
+            <div class="command-block"># Linux iptables example
+# Allow only WireGuard traffic
+iptables -A INPUT -p udp --dport 51820 -j ACCEPT
+iptables -A INPUT -i wg0 -j ACCEPT
+iptables -P INPUT DROP
+
+# Forward only necessary traffic
+iptables -A FORWARD -i wg0 -o eth0 -j ACCEPT
+iptables -A FORWARD -i eth0 -o wg0 -m state --state ESTABLISHED,RELATED -j ACCEPT</div>
+
+            <h3>Port Selection</h3>
+            <ul>
+                <li>Avoid default port 51820 in production</li>
+                <li>Use registered ports (1024-49151) or dynamic ports (49152-65535)</li>
+                <li>Consider port knocking for additional security</li>
+            </ul>
+
+            <h3>DNS Security</h3>
+            <ul>
+                <li>Use trusted DNS servers (1.1.1.1, 8.8.8.8)</li>
+                <li>Consider DNS over HTTPS (DoH) or DNS over TLS (DoT)</li>
+                <li>Monitor for DNS leaks</li>
+            </ul>
+        </section>
+
+        <section id="operational-security">
+            <h2>Operational Security</h2>
+
+            <h3>Monitoring & Logging</h3>
+            <div class="command-block"># Enable logging
+echo "module wireguard +p" > /sys/kernel/debug/dynamic_debug/control
+
+# Monitor connections
+wg show wg0 latest-handshakes
+wg show wg0 transfer
+
+# Log analysis
+journalctl -u wg-quick@wg0 -f</div>
+
+            <h3>Incident Response</h3>
+            <ul>
+                <li>Have a plan for key compromise</li>
+                <li>Monitor for unusual connection patterns</li>
+                <li>Implement automatic key rotation for high-risk scenarios</li>
+                <li>Keep backup configurations (without keys) for quick recovery</li>
+            </ul>
+
+            <h3>Backup Security</h3>
+            <div class="alert alert-warning">
+                <strong>Never Backup Private Keys:</strong> Create backup configurations without private keys. Regenerate keys if restoring from backup.
+            </div>
+
+            <div class="command-block"># Create keyless backup
+grep -v "PrivateKey" wg0.conf > wg0-backup.conf
+
+# Secure backup storage
+gpg -c wg0-backup.conf</div>
+        </section>
+
+        <section id="platform-security">
+            <h2>Platform-Specific Security</h2>
+
+            <h3>Linux Security</h3>
+            <ul>
+                <li>Use SELinux or AppArmor for WireGuard processes</li>
+                <li>Implement kernel hardening (grsecurity, PaX)</li>
+                <li>Use firejail for additional process isolation</li>
+                <li>Regular security updates for kernel and WireGuard packages</li>
+            </ul>
+
+            <h3>macOS Security</h3>
+            <ul>
+                <li>Enable FileVault for full-disk encryption</li>
+                <li>Use Gatekeeper and XProtect</li>
+                <li>Enable firewall and stealth mode</li>
+                <li>Regular macOS security updates</li>
+            </ul>
+
+            <h3>Windows Security</h3>
+            <ul>
+                <li>Enable BitLocker for disk encryption</li>
+                <li>Use Windows Defender and regular updates</li>
+                <li>Enable Windows Firewall</li>
+                <li>Consider Windows Sandbox for testing</li>
+            </ul>
+
+            <h3>Mobile Security</h3>
+            <ul>
+                <li>Enable device encryption</li>
+                <li>Use strong passcodes or biometric authentication</li>
+                <li>Enable remote wipe capabilities</li>
+                <li>Keep mobile OS and apps updated</li>
+                <li>Be cautious with app permissions</li>
+            </ul>
+        </section>
+
+        <section id="advanced-security">
+            <h2>Advanced Security Features</h2>
+
+            <h3>Post-Quantum Cryptography</h3>
+            <p>WireGuard uses Curve25519, which is believed to be secure against quantum attacks. Monitor developments in post-quantum cryptography for future updates.</p>
+
+            <h3>Perfect Forward Secrecy</h3>
+            <p>WireGuard provides PFS through its use of ephemeral keys for each session. No long-term secrets are compromised even if a session key is revealed.</p>
+
+            <h3>Resistance to Attacks</h3>
+            <ul>
+                <li><strong>Replay Attacks:</strong> Protected by sequence numbers and timestamps</li>
+                <li><strong>Man-in-the-Middle:</strong> Prevented by cryptographic authentication</li>
+                <li><strong>Downgrade Attacks:</strong> Protocol is fixed and doesn't negotiate versions</li>
+                <li><strong>Key Compromise:</strong> Limited by frequent key rotation and PFS</li>
+            </ul>
+        </section>
+
+        <section id="compliance">
+            <h2>Compliance Considerations</h2>
+
+            <h3>Data Protection Regulations</h3>
+            <ul>
+                <li><strong>GDPR:</strong> Ensure proper data handling and user consent</li>
+                <li><strong>HIPAA:</strong> Use encryption for healthcare data transmission</li>
+                <li><strong>PCI DSS:</strong> Implement strong encryption for payment data</li>
+                <li><strong>SOX:</strong> Maintain audit trails for financial systems</li>
+            </ul>
+
+            <h3>Logging Requirements</h3>
+            <ul>
+                <li>Log connection attempts and durations</li>
+                <li>Monitor for unusual access patterns</li>
+                <li>Implement log rotation and secure storage</li>
+                <li>Consider log aggregation for centralized monitoring</li>
+            </ul>
+
+            <h3>Audit Procedures</h3>
+            <ul>
+                <li>Regular security assessments</li>
+                <li>Key rotation audits</li>
+                <li>Access reviews</li>
+                <li>Incident response testing</li>
+            </ul>
+        </section>
+
+        <section id="security-audit">
+            <h2>Security Checklist</h2>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Security Area</th>
+                            <th>Check</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Key Management</td>
+                            <td>Keys generated securely with wg genkey</td>
+                            <td>☐</td>
+                        </tr>
+                        <tr>
+                            <td>Configuration</td>
+                            <td>File permissions set to 600</td>
+                            <td>☐</td>
+                        </tr>
+                        <tr>
+                            <td>Network</td>
+                            <td>Firewall rules restrict unnecessary access</td>
+                            <td>☐</td>
+                        </tr>
+                        <tr>
+                            <td>Monitoring</td>
+                            <td>Connection logging enabled</td>
+                            <td>☐</td>
+                        </tr>
+                        <tr>
+                            <td>Updates</td>
+                            <td>WireGuard and system regularly updated</td>
+                            <td>☐</td>
+                        </tr>
+                        <tr>
+                            <td>Backup</td>
+                            <td>Secure backup procedures in place</td>
+                            <td>☐</td>
+                        </tr>
+                        <tr>
+                            <td>Access</td>
+                            <td>Principle of least privilege applied</td>
+                            <td>☐</td>
+                        </tr>
+                        <tr>
+                            <td>QR Codes</td>
+                            <td>QR codes handled securely and deleted</td>
+                            <td>☐</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="resources">
+            <h2>Additional Resources</h2>
+
+            <h3>Security Research</h3>
+            <ul>
+                <li><a href="https://www.wireguard.com/protocol/" target="_blank">WireGuard Protocol Paper</a></li>
+                <li><a href="https://www.zx2c4.com/publications/" target="_blank">WireGuard Research Papers</a></li>
+                <li><a href="https://cure53.de/pentest-report_wireguard.pdf" target="_blank">WireGuard Security Audit</a></li>
+            </ul>
+
+            <h3>Best Practice Guides</h3>
+            <ul>
+                <li><a href="https://www.wireguard.com/quickstart/" target="_blank">Official Quick Start</a></li>
+                <li><a href="https://www.stavros.io/posts/wireguard/" target="_blank">WireGuard Server Configuration</a></li>
+                <li><a href="https://www.ckn.io/blog/2017/11/14/wireguard-vpn-typical-setup/" target="_blank">Typical WireGuard Setup</a></li>
+            </ul>
+
+            <h3>Security Tools</h3>
+            <ul>
+                <li><strong>Key Generation:</strong> <code>wg genkey</code>, <code>wg pubkey</code></li>
+                <li><strong>Monitoring:</strong> <code>wg show</code>, system logs</li>
+                <li><strong>Testing:</strong> <code>wireguard-tools</code> test suite</li>
+                <li><strong>Auditing:</strong> Custom scripts for compliance checking</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Harmony SASE WireGuard Config Converter Documentation</p>
+        <p><a href="https://github.com/sst/opencode">View on GitHub</a></p>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            const sidebar = document.querySelector('.nav-sidebar');
+            const overlay = document.querySelector('.nav-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

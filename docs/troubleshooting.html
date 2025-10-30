@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WireGuard Troubleshooting - Harmony SASE Config Converter</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+    <!-- Navigation Toggle for Mobile -->
+    <button class="nav-toggle" onclick="toggleNav()">☰ Menu</button>
+    <div class="nav-overlay" onclick="toggleNav()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="nav-sidebar">
+        <h2>📚 Harmony SASE WireGuard Config Usage Guide</h2>
+        <ul>
+            <li><a href="index.html">🏠 Overview</a></li>
+            <li><strong>💻 Desktop Platforms</strong>
+                <ul>
+                    <li><a href="platforms/linux.html">🐧 Linux</a></li>
+                    <li><a href="platforms/macos.html">🍎 macOS</a></li>
+                    <li><a href="platforms/windows.html">🪟 Windows</a></li>
+                </ul>
+            </li>
+            <li><strong>📱 Mobile Platforms</strong>
+                <ul>
+                    <li><a href="platforms/ios.html">🍎 iOS</a></li>
+                    <li><a href="platforms/android.html">🤖 Android</a></li>
+                </ul>
+            </li>
+            <li><strong>🛠️ Router/Firewall</strong>
+                <ul>
+                    <li><a href="routers/openwrt.html">OpenWRT</a></li>
+                    <li><a href="routers/pfsense.html">pfSense</a></li>
+                    <li><a href="routers/ubiquiti.html">Ubiquiti</a></li>
+                    <li><a href="routers/mikrotik.html">MikroTik</a></li>
+                </ul>
+            </li>
+             <li><a href="troubleshooting.html" class="current">🔧 Troubleshooting</a></li>
+             <li><a href="security.html">🔒 Security</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="content-header">
+            <h1>WireGuard Troubleshooting Guide</h1>
+            <p class="breadcrumbs">
+                <a href="index.html">Home</a> <span>></span>
+                Troubleshooting
+            </p>
+        </header>
+
+        <section id="overview">
+            <h2>Overview</h2>
+            <p>This guide helps diagnose and resolve common WireGuard configuration and connection issues. Start with the basic checks, then move to platform-specific troubleshooting.</p>
+
+            <div class="alert alert-info">
+                <strong>Quick Diagnosis:</strong> Before diving into detailed troubleshooting, verify your configuration file is valid and contains all required fields.
+            </div>
+        </section>
+
+        <section id="basic-checks">
+            <h2>Basic Diagnostic Checks</h2>
+
+            <div class="step-by-step">
+                <h3>Step 1: Validate Configuration File</h3>
+                <p>Ensure your configuration file contains all required fields:</p>
+
+                <div class="command-block">grep -E "(PrivateKey|Address|PublicKey|Endpoint|AllowedIPs)" wg-import.conf</div>
+
+                <p>Required fields:</p>
+                <ul>
+                    <li><strong>PrivateKey:</strong> Your private key (base64, 44 characters)</li>
+                    <li><strong>Address:</strong> IP address with CIDR notation (e.g., 10.0.0.2/32)</li>
+                    <li><strong>PublicKey:</strong> Server's public key (base64, 44 characters)</li>
+                    <li><strong>Endpoint:</strong> Server address and port (host:port)</li>
+                    <li><strong>AllowedIPs:</strong> IP ranges to route through VPN</li>
+                </ul>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 2: Check Key Formats</h3>
+                <p>Validate key formats:</p>
+
+                <div class="command-block"># Check private key length (should be 44 chars)
+grep PrivateKey wg-import.conf | cut -d' ' -f3 | wc -c
+
+# Check public key length (should be 44 chars)
+grep PublicKey wg-import.conf | cut -d' ' -f3 | wc -c
+
+# Validate base64 encoding
+grep -E "(PrivateKey|PublicKey)" wg-import.conf | cut -d' ' -f3 | base64 -d >/dev/null 2>&1 && echo "Keys are valid base64" || echo "Invalid base64 keys"</div>
+            </div>
+
+            <div class="step-by-step">
+                <h3>Step 3: Test Network Connectivity</h3>
+                <p>Verify basic network connectivity to the WireGuard endpoint:</p>
+
+                <div class="command-block"># Extract endpoint
+ENDPOINT=$(grep Endpoint wg-import.conf | cut -d' ' -f3 | cut -d: -f1)
+PORT=$(grep Endpoint wg-import.conf | cut -d' ' -f3 | cut -d: -f2)
+
+# Test UDP connectivity
+nc -z -u $ENDPOINT $PORT && echo "UDP port reachable" || echo "UDP port not reachable"
+
+# Test basic connectivity
+ping -c 3 $ENDPOINT</div>
+            </div>
+        </section>
+
+        <section id="config-import-issues">
+            <h2>Config Import Issues</h2>
+
+            <h3>Harmony SASE Script Generation Problems</h3>
+            <div class="alert alert-warning">
+                <strong>Symptom:</strong> Script fails to generate wg-import.conf or shows errors.
+            </div>
+
+            <p><strong>Possible Causes & Solutions:</strong></p>
+            <ul>
+                <li><strong>Invalid Harmony SASE URL:</strong> Verify the configuration URL from Harmony SASE portal is correct and accessible</li>
+                <li><strong>Network Connectivity:</strong> Ensure you can reach the Harmony SASE API endpoint</li>
+                <li><strong>Authentication Issues:</strong> Check that your Harmony SASE account has permission to access the tunnel</li>
+                <li><strong>Tunnel Not Active:</strong> Verify the WireGuard Connector is enabled in the portal</li>
+                <li><strong>Script Permissions:</strong> Ensure the Harmony SASE script is executable (<code>chmod +x hsase-script-to-wgcfg.sh</code>)</li>
+            </ul>
+
+            <h3>Configuration File Import Failures</h3>
+            <div class="alert alert-error">
+                <strong>Symptom:</strong> WireGuard client rejects the wg-import.conf file or shows import errors.
+            </div>
+
+            <p><strong>Possible Causes & Solutions:</strong></p>
+            <ul>
+                <li><strong>File Permissions:</strong> Ensure wg-import.conf has correct permissions (600 on Unix, readable on Windows)</li>
+                <li><strong>Key Format Issues:</strong> Verify private/public keys are valid base64 (44 characters)</li>
+                <li><strong>IP Address Conflicts:</strong> Check that the assigned IP doesn't conflict with existing networks</li>
+                <li><strong>Interface Name Issues:</strong> Some clients may not support custom interface names</li>
+                <li><strong>Path Problems:</strong> Ensure the config file path is accessible to the WireGuard client</li>
+            </ul>
+
+            <h3>QR Code Scanning Problems</h3>
+            <div class="alert alert-warning">
+                <strong>Symptom:</strong> Mobile app cannot scan QR codes generated by the Harmony SASE script.
+            </div>
+
+            <p><strong>Possible Causes & Solutions:</strong></p>
+            <ul>
+                <li><strong>QR Code Size:</strong> Try different --qr-size values (default 256, try 512 or 1024)</li>
+                <li><strong>Terminal Display Issues:</strong> Use --qr-code to save as image file instead of terminal display</li>
+                <li><strong>Camera Quality:</strong> Ensure good lighting and clean camera lens</li>
+                <li><strong>Image Resolution:</strong> High-resolution displays may need larger QR codes</li>
+                <li><strong>qrencode Missing:</strong> Install qrencode package if QR generation fails</li>
+            </ul>
+        </section>
+
+        <section id="connection-issues">
+            <h2>Connection Issues</h2>
+
+            <h3>Handshake Failures</h3>
+            <div class="alert alert-warning">
+                <strong>Symptom:</strong> Connection appears to start but drops immediately, or "latest handshake" shows never/ago in status.
+            </div>
+
+            <p><strong>Possible Causes & Solutions:</strong></p>
+            <ul>
+                <li><strong>Key Mismatch:</strong> Verify the public key in your config matches the server's private key</li>
+                <li><strong>Endpoint Incorrect:</strong> Check that the endpoint host and port are correct</li>
+                <li><strong>Firewall Blocking:</strong> Ensure UDP traffic is allowed to the WireGuard port</li>
+                <li><strong>NAT Issues:</strong> Some NAT configurations may interfere with UDP hole punching</li>
+            </ul>
+
+            <h3>No Connectivity</h3>
+            <div class="alert alert-warning">
+                <strong>Symptom:</strong> Cannot establish any connection to the VPN server.
+            </div>
+
+            <p><strong>Possible Causes & Solutions:</strong></p>
+            <ul>
+                <li><strong>DNS Resolution:</strong> Verify the endpoint hostname resolves correctly</li>
+                <li><strong>Port Blocking:</strong> Check if the WireGuard port (usually 51820) is blocked</li>
+                <li><strong>ISP Blocking:</strong> Some ISPs block VPN protocols or ports</li>
+                <li><strong>Server Down:</strong> Verify the WireGuard server is running and accessible</li>
+            </ul>
+
+            <h3>Intermittent Connections</h3>
+            <div class="alert alert-warning">
+                <strong>Symptom:</strong> Connection works sometimes but drops frequently.
+            </div>
+
+            <p><strong>Possible Causes & Solutions:</strong></p>
+            <ul>
+                <li><strong>MTU Issues:</strong> Try reducing MTU to 1420 or lower</li>
+                <li><strong>Persistent Keepalive:</strong> Increase keepalive interval (default 25 seconds)</li>
+                <li><strong>Network Changes:</strong> Mobile connections or WiFi roaming can cause drops</li>
+                <li><strong>Power Management:</strong> Disable VPN battery optimization on mobile devices</li>
+            </ul>
+        </section>
+
+        <section id="hsase-integration">
+            <h2>Harmony SASE Integration Issues</h2>
+
+            <h3>Configuration URL Issues</h3>
+            <div class="alert alert-warning">
+                <strong>Symptom:</strong> Unable to fetch configuration from Harmony SASE URL, or receiving "access denied" errors.
+            </div>
+
+            <p><strong>Possible Causes & Solutions:</strong></p>
+            <ul>
+                <li><strong>Invalid URL Format:</strong> Verify the URL matches the Harmony SASE API pattern with correct region, network ID, tunnel ID, and unique identifier</li>
+                <li><strong>Authentication Issues:</strong> Ensure you have proper permissions to access the tunnel configuration in Harmony SASE</li>
+                <li><strong>Tunnel Not Active:</strong> Check that the WireGuard Connector tunnel is active in the Harmony SASE portal</li>
+                <li><strong>Region Mismatch:</strong> Ensure you're using the correct regional API endpoint (eu, us, etc.)</li>
+            </ul>
+
+            <div class="troubleshooting-screenshot">
+                <img src="images/final-test.png" alt="Harmony SASE Portal Configuration Reference" loading="lazy">
+                <p class="caption">Reference: Ensure your Harmony SASE tunnel shows as active and properly configured</p>
+            </div>
+
+            <h3>Configuration Parsing Errors</h3>
+            <div class="alert alert-error">
+                <strong>Symptom:</strong> Script fails to parse Harmony SASE configuration data, or reports missing required fields.
+            </div>
+
+            <p><strong>Possible Causes & Solutions:</strong></p>
+            <ul>
+                <li><strong>Incomplete Configuration:</strong> Verify all required fields are set in the Harmony SASE portal (PrivateKey, PublicKey, Address, etc.)</li>
+                <li><strong>Special Characters:</strong> Check for special characters in configuration values that may cause parsing issues</li>
+                <li><strong>API Response Format:</strong> Ensure the Harmony SASE API is returning data in the expected CONFIG_* format</li>
+                <li><strong>Network Connectivity:</strong> Verify you can access the Harmony SASE API endpoint from your location</li>
+            </ul>
+
+            <h3>Certificate/Key Validation Failures</h3>
+            <div class="alert alert-error">
+                <strong>Symptom:</strong> Keys fail validation or handshake fails immediately after connection.
+            </div>
+
+            <p><strong>Possible Causes & Solutions:</strong></p>
+            <ul>
+                <li><strong>Key Mismatch:</strong> Ensure the public key in your config matches the private key configured in Harmony SASE</li>
+                <li><strong>Key Format Issues:</strong> Verify keys are properly base64-encoded 44-character strings</li>
+                <li><strong>Configuration Sync:</strong> Regenerate the configuration URL after making changes in Harmony SASE</li>
+            </ul>
+
+            <h3>Endpoint Connectivity Problems</h3>
+            <div class="alert alert-warning">
+                <strong>Symptom:</strong> VPN connects but cannot reach Harmony SASE protected resources.
+            </div>
+
+            <p><strong>Possible Causes & Solutions:</strong></p>
+            <ul>
+                <li><strong>Endpoint Configuration:</strong> Verify the endpoint in Harmony SASE matches the actual server address</li>
+                <li><strong>Port Blocking:</strong> Ensure WireGuard port (default 51820) is not blocked by intermediate firewalls</li>
+                <li><strong>NAT Issues:</strong> Check for NAT traversal problems if behind multiple layers of NAT</li>
+                <li><strong>Route Configuration:</strong> Verify AllowedIPs includes the networks you need to access</li>
+            </ul>
+        </section>
+
+        <section id="platform-specific">
+            <h2>Platform-Specific Issues</h2>
+
+            <h3>Linux Issues</h3>
+            <div class="alert alert-error">
+                <strong>Permission Denied:</strong> Run with sudo or check file permissions (600 for config files)
+            </div>
+
+            <div class="alert alert-error">
+                <strong>Module Not Found:</strong> Install wireguard kernel module or use DKMS version
+            </div>
+
+            <div class="command-block"># Check kernel module
+lsmod | grep wireguard
+
+# Load module manually
+sudo modprobe wireguard</div>
+
+            <h3>macOS Issues</h3>
+            <div class="alert alert-error">
+                <strong>System Extension Blocked:</strong> Approve WireGuard extension in System Settings > Privacy & Security
+            </div>
+
+            <div class="alert alert-error">
+                <strong>Port Already in Use:</strong> Check for conflicting applications using the same UDP port
+            </div>
+
+            <div class="command-block"># Check for port conflicts
+lsof -i :51820</div>
+
+            <h3>Windows Issues</h3>
+            <div class="alert alert-error">
+                <strong>Installation Failed:</strong> Run installer as Administrator, disable antivirus temporarily
+            </div>
+
+            <div class="alert alert-error">
+                <strong>Firewall Blocking:</strong> Add WireGuard to Windows Firewall exceptions
+            </div>
+
+            <div class="command-block"># Check Windows Firewall
+Get-NetFirewallRule -DisplayName "*WireGuard*" | Select DisplayName, Enabled</div>
+
+            <h3>iOS Issues</h3>
+            <div class="alert alert-error">
+                <strong>VPN Permission Denied:</strong> Ensure WireGuard has VPN permissions in Settings
+            </div>
+
+            <div class="alert alert-error">
+                <strong>QR Code Not Scanning:</strong> Clean camera lens, ensure good lighting, try different distances
+            </div>
+
+            <h3>Android Issues</h3>
+            <div class="alert alert-error">
+                <strong>Battery Optimization:</strong> Disable battery optimization for WireGuard app
+            </div>
+
+            <div class="alert alert-error">
+                <strong>Always-On VPN Issues:</strong> Check that "Block connections without VPN" isn't causing problems
+            </div>
+        </section>
+
+        <section id="routing-issues">
+            <h2>Routing & Traffic Issues</h2>
+
+            <h3>No Internet Access</h3>
+            <div class="alert alert-warning">
+                <strong>Symptom:</strong> VPN connects but cannot access internet or other networks.
+            </div>
+
+            <p><strong>Possible Causes:</strong></p>
+            <ul>
+                <li><strong>AllowedIPs Configuration:</strong> Check if AllowedIPs includes 0.0.0.0/0 for full routing</li>
+                <li><strong>DNS Issues:</strong> Verify DNS servers are accessible</li>
+                <li><strong>MTU Problems:</strong> Try different MTU values (1420, 1412, 1300)</li>
+                <li><strong>Server NAT:</strong> Ensure server has proper NAT/masquerading configured</li>
+            </ul>
+
+            <h3>DNS Resolution Failures</h3>
+            <div class="alert alert-warning">
+                <strong>Symptom:</strong> Cannot resolve domain names when connected to VPN.
+            </div>
+
+            <p><strong>Solutions:</strong></p>
+            <ul>
+                <li>Check DNS servers in configuration</li>
+                <li>Verify DNS servers are reachable</li>
+                <li>Try different DNS servers (8.8.8.8, 1.1.1.1)</li>
+                <li>Check for DNS leaks using online tools</li>
+            </ul>
+
+            <h3>Split Tunneling Issues</h3>
+            <div class="alert alert-warning">
+                <strong>Symptom:</strong> Only specific traffic should go through VPN, but all/none does.
+            </div>
+
+            <p><strong>Solutions:</strong></p>
+            <ul>
+                <li>Verify AllowedIPs settings match your split tunneling requirements</li>
+                <li>Check client routing table when connected</li>
+                <li>Ensure no conflicting routes from other VPNs</li>
+            </ul>
+        </section>
+
+        <section id="performance-issues">
+            <h2>Performance Issues</h2>
+
+            <h3>Slow Speeds</h3>
+            <div class="alert alert-info">
+                <strong>Expected Performance:</strong> WireGuard typically achieves 50-90% of underlying connection speed.
+            </div>
+
+            <p><strong>Optimization Steps:</strong></p>
+            <ul>
+                <li><strong>MTU Tuning:</strong> Test different MTU values (1420 recommended)</li>
+                <li><strong>Endpoint Updates:</strong> Ensure endpoint reflects current server IP</li>
+                <li><strong>Persistent Keepalive:</strong> Adjust based on network stability</li>
+                <li><strong>Server Load:</strong> Check if server has sufficient bandwidth</li>
+            </ul>
+
+            <h3>High Latency</h3>
+            <p><strong>Possible Causes:</strong></p>
+            <ul>
+                <li>Geographic distance to VPN server</li>
+                <li>Network congestion</li>
+                <li>Server overload</li>
+                <li>MTU/fragmentation issues</li>
+            </ul>
+
+            <h3>Packet Loss</h3>
+            <p><strong>Diagnosis:</strong></p>
+            <div class="command-block"># Test packet loss to endpoint
+ENDPOINT=$(grep Endpoint wg-import.conf | cut -d' ' -f3 | cut -d: -f1)
+ping -c 10 $ENDPOINT
+
+# Test with different packet sizes
+ping -c 5 -M do -s 1400 $ENDPOINT</div>
+        </section>
+
+        <section id="logs-debugging">
+            <h2>Logs & Debugging</h2>
+
+            <h3>Enable Verbose Logging</h3>
+
+            <h4>Linux</h4>
+            <div class="command-block"># Check system logs
+sudo journalctl -u wg-quick@wg0 -f
+
+# Kernel logs
+sudo dmesg | grep wireguard</div>
+
+            <h4>macOS</h4>
+            <div class="command-block"># Console app logs
+# Search for "WireGuard" in Console application</div>
+
+            <h4>Windows</h4>
+            <div class="command-block"># Event Viewer
+# Windows Logs → Application
+# Look for WireGuard events</div>
+
+            <h3>WireGuard Debug Commands</h3>
+            <div class="command-block"># Show interface status
+wg show
+
+# Show detailed configuration
+wg showconf wg0
+
+# Show latest handshakes
+wg show wg0 latest-handshakes
+
+# Show transfer statistics
+wg show wg0 transfer</div>
+        </section>
+
+        <section id="advanced-diagnostics">
+            <h2>Advanced Diagnostics</h2>
+
+            <h3>Network Packet Analysis</h3>
+            <div class="command-block"># Capture WireGuard traffic (requires root)
+sudo tcpdump -i any -n udp port 51820
+
+# Analyze with Wireshark
+# Look for ESP packets (WireGuard encrypted traffic)</div>
+
+            <h3>Route Analysis</h3>
+            <div class="command-block"># Check routing table
+ip route show
+
+# Check WireGuard-specific routes
+ip route show dev wg0</div>
+
+            <h3>Firewall Analysis</h3>
+            <div class="command-block"># Linux iptables
+sudo iptables -L -n | grep 51820
+
+# Check for blocking rules
+sudo iptables -L -n | grep DROP</div>
+        </section>
+
+        <section id="common-mistakes">
+            <h2>Common Configuration Mistakes</h2>
+
+            <div class="alert alert-error">
+                <strong>Wrong Keys:</strong> Using client private key instead of server public key, or vice versa.
+            </div>
+
+            <div class="alert alert-error">
+                <strong>IP Address Conflicts:</strong> Client and server using overlapping IP ranges.
+            </div>
+
+            <div class="alert alert-error">
+                <strong>Port Conflicts:</strong> WireGuard port already in use by another service.
+            </div>
+
+            <div class="alert alert-error">
+                <strong>Endpoint Format:</strong> Incorrect host:port format in endpoint configuration.
+            </div>
+
+            <div class="alert alert-error">
+                <strong>AllowedIPs Format:</strong> Incorrect CIDR notation or missing routes.
+            </div>
+        </section>
+
+        <section id="getting-help">
+            <h2>Getting Additional Help</h2>
+
+            <h3>Community Resources</h3>
+            <ul>
+                <li><a href="https://www.wireguard.com/" target="_blank">Official WireGuard Website</a></li>
+                <li><a href="https://lists.zx2c4.com/mailman/listinfo/wireguard" target="_blank">WireGuard Mailing List</a></li>
+                <li><a href="https://www.reddit.com/r/WireGuard/" target="_blank">WireGuard Subreddit</a></li>
+                <li><a href="https://discourse.pi-hole.net/t/wireguard/15399" target="_blank">Pi-hole WireGuard Guide</a></li>
+            </ul>
+
+            <h3>Debugging Tools</h3>
+            <ul>
+                <li><strong>WireGuard Tools:</strong> <code>wg show</code>, <code>wg showconf</code></li>
+                <li><strong>Network Tools:</strong> <code>ping</code>, <code>traceroute</code>, <code>nmap</code></li>
+                <li><strong>Packet Analysis:</strong> <code>tcpdump</code>, Wireshark</li>
+                <li><strong>Log Analysis:</strong> System logs, WireGuard logs</li>
+            </ul>
+
+            <div class="alert alert-info">
+                <strong>Before Asking for Help:</strong> Gather this information:
+                <ul>
+                    <li>Your configuration file (with keys removed)</li>
+                    <li>Output of <code>wg show</code></li>
+                    <li>Platform and WireGuard version</li>
+                    <li>Error messages or symptoms</li>
+                    <li>Network topology if relevant</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Harmony SASE WireGuard Config Converter Documentation</p>
+        <p><a href="https://github.com/sst/opencode">View on GitHub</a></p>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            const sidebar = document.querySelector('.nav-sidebar');
+            const overlay = document.querySelector('.nav-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
