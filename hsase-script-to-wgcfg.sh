@@ -139,8 +139,7 @@ generate_qr_code() {
   dir=$(dirname -- "$output_file")
   [ -n "$dir" ] && [ "$dir" != "." ] && mkdir -p -- "$dir"
 
-  printf "%s" "$config_text" | qrencode -s "$qr_size" -o "$output_file" -t PNG
-  if [ $? -eq 0 ]; then
+  if printf "%s" "$config_text" | qrencode -s "$qr_size" -o "$output_file" -t PNG; then
     echo "Generated QR code: $output_file"
   else
     echo "ERROR: Failed to generate QR code" >&2
@@ -178,7 +177,7 @@ while IFS= read -r _line || [ -n "${_line:-}" ]; do
       val=$(dequote "$val")
 
       # Map to our internal vars (case-insensitive on key)
-      lk=$(echo "$key" | tr 'A-Z' 'a-z')
+      lk=$(echo "$key" | tr '[:upper:]' '[:lower:]')
       case "$lk" in
         pubkey)        cfg_pub="$val" ;;
         privatekey)    cfg_priv="$val" ;;
