@@ -1,4 +1,4 @@
-# Harmony SASE WireGuard Config Converter - PowerShell Version
+# Harmony SASE WireGuard Config Converter v0.2 - PowerShell Version
 # Converts Harmony SASE WireGuard configuration snippets to WireGuard config files
 # Compatible with Windows PowerShell and PowerShell Core
 

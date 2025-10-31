@@ -1,4 +1,5 @@
 #!/bin/sh
+# Harmony SASE WireGuard Config Converter v0.2
 # Create a WireGuard client config from a CONFIG_* shell snippet read on STDIN.
 # POSIX sh; no bashisms.
 
