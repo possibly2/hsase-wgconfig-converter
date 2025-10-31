@@ -1,4 +1,4 @@
-# HSASE WireGuard Config Converter
+# Harmony SASE WireGuard Config Converter
 
 Converts Harmony SASE WireGuard Connector tunnel configurations to standard WireGuard configuration files for easy import into WireGuard clients.
 
