@@ -113,7 +113,22 @@ Available regions for API endpoints:
 - `eu` - Europe
 - `ap` - Asia Pacific
 
-Use the `--api-region` option to specify your region.
+Use the `--api-region` option or set `API_REGION` in the config file.
+
+### Configuration File
+
+Create `harmony-sase.conf` in the same directory as the script for persistent API settings:
+
+```bash
+# Copy the example file
+cp harmony-sase.conf.example harmony-sase.conf
+
+# Edit with your details
+API_TOKEN="your-api-token-here"
+API_REGION="us"
+```
+
+The config file is automatically excluded from git for security. Command-line options override config file settings.
 
 ## Usage
 
@@ -121,10 +136,18 @@ Both versions read Harmony SASE configuration from STDIN and output a WireGuard 
 
 ### Interactive Tunnel Creation (v0.2+)
 
-Create new WireGuard tunnels directly through the Harmony SASE API:
+Create new WireGuard tunnels directly through the Harmony SASE API using command-line options:
 
 ```bash
 ./hsase-script-to-wgcfg.sh --create-tunnel --api-token YOUR_API_TOKEN --api-region us
+```
+
+Or create a configuration file for easier reuse:
+
+```bash
+cp harmony-sase.conf.example harmony-sase.conf
+# Edit harmony-sase.conf with your API details
+./hsase-script-to-wgcfg.sh --create-tunnel
 ```
 
 This launches an interactive workflow to:

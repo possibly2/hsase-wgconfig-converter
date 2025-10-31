@@ -20,6 +20,7 @@ qr_size="256"      # QR code image size
 api_token=""       # Harmony SASE API token
 api_region="us"    # API region
 create_tunnel=0    # interactive tunnel creation mode
+config_file="harmony-sase.conf"  # config file path
 
 # Optional CLI overrides
 opt_priv=""
@@ -281,10 +282,41 @@ interactive_create_tunnel() {
   fi
 }
 
+# Load configuration from file
+load_config() {
+  config_file="$1"
+
+  if [ ! -f "$config_file" ]; then
+    return 0  # Config file not required, skip silently
+  fi
+
+  if [ ! -r "$config_file" ]; then
+    echo "Warning: Cannot read config file: $config_file" >&2
+    return 0
+  fi
+
+  # Read config file line by line
+  while IFS='=' read -r key value; do
+    # Skip comments and empty lines
+    case "$key" in
+      \#*|'') continue ;;
+    esac
+
+    # Remove quotes from value
+    value=$(echo "$value" | sed 's/^"\(.*\)"$/\1/' | sed "s/^'\(.*\)'$/\1/")
+
+    case "$key" in
+      API_TOKEN) [ -z "$api_token" ] && api_token="$value" ;;
+      API_REGION) [ -z "$api_region" ] && api_region="$value" ;;
+    esac
+  done < "$config_file"
+}
+
 usage() {
   cat <<EOF
 Usage: curl -s [Harmony SASE WireGuard URL] | $0 [options]
-   Or: $0 --create-tunnel --api-token TOKEN [options]
+   Or: $0 --create-tunnel [options]
+   Or: Create harmony-sase.conf and run: $0 --create-tunnel
 
 Options:
   -o, --output FILE        Output file (use "-" for stdout) [default: wg-import.conf]
@@ -338,6 +370,9 @@ while [ $# -gt 0 ]; do
     *)                  echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
   esac
 done
+
+# Load configuration from file (command-line args take precedence)
+load_config "$config_file"
 
 # Handle interactive tunnel creation mode
 if [ "$create_tunnel" -eq 1 ]; then

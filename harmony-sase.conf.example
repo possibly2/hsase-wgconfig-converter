@@ -1,0 +1,18 @@
+# Harmony SASE API Configuration
+# Copy this file to harmony-sase.conf and fill in your details
+
+# API Token - Required for API operations
+# Obtain from Harmony SASE portal: Settings → API Keys
+API_TOKEN="your-api-token-here"
+
+# API Region - Optional, defaults to 'us'
+# Available regions: us, eu, ap
+API_REGION="us"
+
+# Optional: Default network ID to skip network selection
+# Leave empty to show interactive network selection
+# DEFAULT_NETWORK_ID=""
+
+# Optional: Default region to skip region selection
+# Leave empty to show interactive region selection
+# DEFAULT_REGION="us-east-1"
