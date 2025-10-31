@@ -8,12 +8,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.2.0] - 2025-10-31
 
 ### Added
+- Interactive WireGuard tunnel creation via Harmony SASE API
+- API authentication with JWT Bearer tokens
+- Interactive menus for network, region, and gateway selection
+- Async operation monitoring for tunnel creation
+- API error handling and validation
+- New CLI options: --api-token, --api-region, --create-tunnel
 - Version information in script headers
-- Comprehensive edge case testing for error handling
+- Comprehensive testing of edge cases and error handling
 - CHANGELOG.md for tracking changes
 
 ### Changed
 - Updated project title to include version v0.2
+- Enhanced README with API authentication and interactive usage
 
 ### Tested
 - All required field validation

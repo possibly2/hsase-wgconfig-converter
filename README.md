@@ -90,9 +90,53 @@ After obtaining your configuration URL:
 2. The scripts will automatically fetch and convert the configuration
 3. Import the generated `wg-import.conf` file into your WireGuard client
 
+## API Authentication
+
+For interactive tunnel creation, you need a Harmony SASE API token with appropriate permissions.
+
+### Obtaining an API Token
+
+1. **Access Harmony SASE Portal**: Log in to your Harmony SASE admin portal
+2. **Navigate to API Settings**: Go to Settings → API Keys
+3. **Create API Key**: Generate a new API key with the following permissions:
+   - `network:read` - List networks, regions, and gateways
+   - `network:write` - Create tunnels and modify network settings
+4. **Set Token Environment Variable**:
+   ```bash
+   export HARMONY_API_TOKEN="your-api-token-here"
+   ```
+
+### API Regions
+
+Available regions for API endpoints:
+- `us` - United States (default)
+- `eu` - Europe
+- `ap` - Asia Pacific
+
+Use the `--api-region` option to specify your region.
+
 ## Usage
 
 Both versions read Harmony SASE configuration from STDIN and output a WireGuard config file.
+
+### Interactive Tunnel Creation (v0.2+)
+
+Create new WireGuard tunnels directly through the Harmony SASE API:
+
+```bash
+./hsase-script-to-wgcfg.sh --create-tunnel --api-token YOUR_API_TOKEN --api-region us
+```
+
+This launches an interactive workflow to:
+1. List available networks
+2. Select a region
+3. Choose a gateway
+4. Create a new WireGuard tunnel
+5. Retrieve and convert the configuration
+
+### Traditional Usage
+
+Process existing Harmony SASE tunnel configurations:
 
 ### Unix-like Systems
 
@@ -113,12 +157,15 @@ curl -s [Harmony SASE WireGuard URL] | ./hsase-script-to-wgcfg.sh [options]
     --dns LIST           Optional DNS list (comma or space separated)
     --mtu N              Optional MTU for [Interface]
     --keepalive S        PersistentKeepalive seconds [default: 25]
-    --preshared-key KEY  Optional PresharedKey for [Peer]
-    --ifname NAME        Optional interface name hint (not required by client)
-    --qr-code FILE       Generate QR code image file for mobile import
-    --qr-terminal        Display QR code in terminal (ASCII art)
-    --qr-size N          QR code pixel size [default: 256]
--h, --help               Show this help
+     --preshared-key KEY  Optional PresharedKey for [Peer]
+     --ifname NAME        Optional interface name hint (not required by client)
+     --qr-code FILE       Generate QR code image file for mobile import
+     --qr-terminal        Display QR code in terminal (ASCII art)
+     --qr-size N          QR code pixel size [default: 256]
+     --api-token TOKEN    Harmony SASE API token for tunnel creation
+     --api-region REGION  Harmony SASE API region (eu, us, etc.) [default: us]
+     --create-tunnel      Interactive mode: create new tunnel via API
+ -h, --help               Show this help
 ```
 
 ### Windows Systems
@@ -231,6 +278,18 @@ CONFIG_endpoint="vpn.example.com:51820"' | ./hsase-script-to-wgcfg.sh
 curl -s "https://your-harmony-sase-url.com/wg-config" | \
   ./hsase-script-to-wgcfg.sh --qr-code mobile-config.png
 ```
+
+### Interactive tunnel creation:
+```bash
+./hsase-script-to-wgcfg.sh --create-tunnel --api-token "$HARMONY_API_TOKEN" --api-region eu
+```
+
+This will guide you through:
+1. Selecting a network
+2. Choosing a region
+3. Picking a gateway
+4. Creating the tunnel
+5. Generating the WireGuard configuration
 
 ### Display QR code in terminal:
 ```bash
