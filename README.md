@@ -24,7 +24,7 @@ Available in two versions:
 
 1. Download the shell script:
    ```bash
-    curl -O https://raw.githubusercontent.com/possibly2/hsase-wgconfig-converter/main/hsase-script-to-wgcfg.sh
+    curl -O https://raw.githubusercontent.com/chrsandb/hsase-wgconfig-converter/main/hsase-script-to-wgcfg.sh
    # Or clone this repository
    ```
 
@@ -37,7 +37,7 @@ Available in two versions:
 
 1. Download the PowerShell script:
    ```powershell
-    Invoke-WebRequest -Uri "https://raw.githubusercontent.com/possibly2/hsase-wgconfig-converter/main/hsase-script-to-wgcfg.ps1" -OutFile "hsase-script-to-wgcfg.ps1"
+    Invoke-WebRequest -Uri "https://raw.githubusercontent.com/chrsandb/hsase-wgconfig-converter/main/hsase-script-to-wgcfg.ps1" -OutFile "hsase-script-to-wgcfg.ps1"
    # Or clone this repository
    ```
 
