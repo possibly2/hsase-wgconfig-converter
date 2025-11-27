@@ -30,6 +30,22 @@ docs/
 2. **Navigate using the sidebar** to find platform-specific guides
 3. **Use the search functionality** to quickly find relevant information
 4. **Print-friendly versions** are available for offline reference
+5. **Review the CLI workflows** below for the latest converter features
+
+### Converter Workflows
+
+| Mode | Command | Notes |
+| ---- | ------- | ----- |
+| Basic mode (stdin/config URL) | `curl -s "https://.../wireguard-config/<token>" \\| ./hsase-script-to-wgcfg.sh` | Manage tunnels entirely in the Harmony GUI, then pipe the downloaded script into the converter via stdin. No API key required. |
+| API mode – create tunnel | `./hsase-script-to-wgcfg.sh --create-tunnel --api-key "$HARMONY_API_KEY" --api-region eu` | Guides you through picking a network/region/gateway, creates the tunnel via API, and writes `hsase-<tunnel>.conf`. Automatically merges AllowedIPs from other WireGuard connectors where possible. |
+| API mode – delete tunnel | `./hsase-script-to-wgcfg.sh --delete-tunnel --api-key "$HARMONY_API_KEY"` | Lists connector tunnels, allows comma-separated selections, and confirms before deletion. |
+| API mode – export config | `./hsase-script-to-wgcfg.sh --get-tunnel-config --api-key "$HARMONY_API_KEY"` | Downloads an existing connector’s script, merges routes, and generates a client-ready config without creating a new tunnel. |
+
+**Routing limitations:** The Harmony SASE API currently exposes route data only for WireGuard connectors. IPSec tunnels that publish `0.0.0.0/0` or other routes cannot be auto-discovered, so add those networks manually (via `--allowed` or by editing the config). The converter intentionally never injects `0.0.0.0/0` by default, ensuring you opt in to full-tunnel behavior explicitly.
+
+**Debugging:** Use `--debug` to display verbose API interactions, token lookups, and file-writing details when diagnosing issues.
+
+**PowerShell status:** The Windows `.ps1` helper mirrors only the original v0.1 “read CONFIG_* / config URL” workflow and was generated from the shell script using GenAI. It has not been fully validated—feedback and fixes are welcome. It does not implement the API workflows.
 
 ## Features
 

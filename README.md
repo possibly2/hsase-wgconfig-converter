@@ -92,25 +92,25 @@ After obtaining your configuration URL:
 
 ## API Authentication
 
-For interactive tunnel creation, you need a Harmony SASE API token with appropriate permissions.
+For API mode workflows, you need a Harmony SASE API key with appropriate permissions.
 
-### Obtaining an API Token
+### Obtaining an API Key
 
 1. **Access Harmony SASE Portal**: Log in to your Harmony SASE admin portal
 2. **Navigate to API Settings**: Go to Settings → API Keys
 3. **Create API Key**: Generate a new API key with the following permissions:
    - `network:read` - List networks, regions, and gateways
    - `network:write` - Create tunnels and modify network settings
-4. **Set Token Environment Variable**:
+4. **Set Key Environment Variable**:
    ```bash
-   export HARMONY_API_TOKEN="your-api-token-here"
+   export HARMONY_API_KEY="your-api-key-here"
    ```
 
 ### API Regions
 
 Available regions for API endpoints:
-- `us` - United States (default)
-- `eu` - Europe
+- `us` - United States
+- `eu` - Europe (default)
 - `ap` - Asia Pacific
 
 Use the `--api-region` option or set `API_REGION` in the config file.
@@ -124,22 +124,33 @@ Create `harmony-sase.conf` in the same directory as the script for persistent AP
 cp harmony-sase.conf.example harmony-sase.conf
 
 # Edit with your details
-API_TOKEN="your-api-token-here"
-API_REGION="us"
+API_KEY="your-api-key-here"
+API_REGION="eu"
 ```
 
 The config file is automatically excluded from git for security. Command-line options override config file settings.
 
+### Security notes
+
+- Debug output redacts access/refresh tokens; avoid running with `--debug` on shared terminals.
+- Keep `harmony-sase.conf` and any generated QR code images secure; QR/png files are not auto-deleted.
+- Temporary API downloads are cleaned automatically after operations.
+
 ## Usage
 
-Both versions read Harmony SASE configuration from STDIN and output a WireGuard config file.
+The converter supports two workflows:
 
-### Interactive Tunnel Creation (v0.2+)
+1. **Basic mode (stdin/config URL):** Configure the tunnel entirely in the Harmony SASE GUI, copy the generated WireGuard script or URL, and pipe it into the converter via stdin. No API key is required.
+2. **API mode:** Supply an API key and let the CLI create/delete/export tunnels directly via the Harmony SASE API.
+
+Both workflows ultimately emit a standard WireGuard configuration file. Route defaults are explicit—`0.0.0.0/0` (or IPv6 equivalents) are never auto-added, so include desired networks in Harmony SASE or via `--allowed`.
+
+### API Mode: Tunnel Creation (v0.2+)
 
 Create new WireGuard tunnels directly through the Harmony SASE API using command-line options:
 
 ```bash
-./hsase-script-to-wgcfg.sh --create-tunnel --api-token YOUR_API_TOKEN --api-region us
+./hsase-script-to-wgcfg.sh --create-tunnel --api-key "$HARMONY_API_KEY" --api-region us
 ```
 
 Or create a configuration file for easier reuse:
@@ -150,16 +161,20 @@ cp harmony-sase.conf.example harmony-sase.conf
 ./hsase-script-to-wgcfg.sh --create-tunnel
 ```
 
-This launches an interactive workflow to:
+`--api-key` is the canonical flag; `--api-token` stays available as a backwards-compatible alias.
+
+This API-mode workflow guides you through:
 1. List available networks
 2. Select a region
 3. Choose a gateway
 4. Create a new WireGuard tunnel
 5. Retrieve and convert the configuration
 
-### Traditional Usage
+> In API mode the Harmony SASE GUI is only needed to issue/manage the API key—tunnel lifecycle operations happen in the CLI.
 
-Process existing Harmony SASE tunnel configurations:
+### Basic Mode (stdin/config URL)
+
+Process existing Harmony SASE tunnel configurations that you created in the GUI:
 
 ### Unix-like Systems
 
@@ -175,21 +190,26 @@ curl -s [Harmony SASE WireGuard URL] | ./hsase-script-to-wgcfg.sh [options]
     --public-key KEY     Override Peer PublicKey
     --address CIDR       Override Interface Address (e.g., 10.0.0.2/32)
     --allowed CIDRS      Add additional AllowedIPs (space/comma separated). May be repeated.
+                          Converter never auto-adds 0.0.0.0/0—declare desired routes explicitly.
     --endpoint HOST[:P]  Override Endpoint host[:port]
     --port P             Override Endpoint port (if not present in --endpoint/CONFIG_endpoint)
     --dns LIST           Optional DNS list (comma or space separated)
     --mtu N              Optional MTU for [Interface]
     --keepalive S        PersistentKeepalive seconds [default: 25]
-     --preshared-key KEY  Optional PresharedKey for [Peer]
-     --ifname NAME        Optional interface name hint (not required by client)
-     --qr-code FILE       Generate QR code image file for mobile import
-     --qr-terminal        Display QR code in terminal (ASCII art)
-     --qr-size N          QR code pixel size [default: 256]
-     --api-token TOKEN    Harmony SASE API token for tunnel creation
-     --api-region REGION  Harmony SASE API region (eu, us, etc.) [default: us]
-     --create-tunnel      Interactive mode: create new tunnel via API
- -h, --help               Show this help
+    --preshared-key KEY  Optional PresharedKey for [Peer]
+    --ifname NAME        Optional interface name hint (not required by client)
+    --qr-code FILE       Generate QR code image file for mobile import
+    --qr-terminal        Display QR code in terminal (ASCII art)
+    --qr-size N          QR code pixel size [default: 256]
+    --api-key KEY        Harmony SASE API key for API mode (alias: --api-token KEY)
+    --api-region REGION  Harmony SASE API region (eu, us, etc.) [default: eu]
+    --create-tunnel      API mode: create a new tunnel via Harmony SASE
+    --delete-tunnel      API mode: delete one or more tunnels via Harmony SASE
+    --get-tunnel-config  API mode: export an existing tunnel config via Harmony SASE
+-h, --help               Show this help
 ```
+
+Only one of `--create-tunnel`, `--delete-tunnel`, or `--get-tunnel-config` can be used at a time.
 
 ### Windows Systems
 
@@ -230,6 +250,7 @@ Get-Content config.txt | .\hsase-script-to-wgcfg.ps1 [parameters]
     --public-key KEY     Override Peer PublicKey
     --address CIDR       Override Interface Address (e.g., 10.0.0.2/32)
     --allowed CIDRS      Add additional AllowedIPs (space/comma separated). May be repeated.
+                          Converter never auto-adds 0.0.0.0/0—declare desired routes explicitly.
     --endpoint HOST[:P]  Override Endpoint host[:port]
     --port P             Override Endpoint port (if not present in --endpoint/CONFIG_endpoint)
     --dns LIST           Optional DNS list (comma or space separated)
@@ -237,8 +258,15 @@ Get-Content config.txt | .\hsase-script-to-wgcfg.ps1 [parameters]
     --keepalive S        PersistentKeepalive seconds [default: 25]
     --preshared-key KEY  Optional PresharedKey for [Peer]
     --ifname NAME        Optional interface name hint (not required by client)
+    --api-key KEY        Harmony SASE API key for API mode (alias: --api-token KEY)
+    --api-region REGION  Harmony SASE API region (eu, us, etc.) [default: eu]
+    --create-tunnel      API mode: create a new tunnel via Harmony SASE
+    --delete-tunnel      API mode: delete one or more tunnels via Harmony SASE
+    --get-tunnel-config  API mode: export an existing tunnel config via Harmony SASE
 -h, --help               Show this help
 ```
+
+Only one of `--create-tunnel`, `--delete-tunnel`, or `--get-tunnel-config` can be used at a time.
 
 ## Examples
 
@@ -302,17 +330,19 @@ curl -s "https://your-harmony-sase-url.com/wg-config" | \
   ./hsase-script-to-wgcfg.sh --qr-code mobile-config.png
 ```
 
-### Interactive tunnel creation:
+### API mode – tunnel creation
 ```bash
-./hsase-script-to-wgcfg.sh --create-tunnel --api-token "$HARMONY_API_TOKEN" --api-region eu
+./hsase-script-to-wgcfg.sh --create-tunnel --api-key "$HARMONY_API_KEY" --api-region eu
 ```
 
-This will guide you through:
+This API-mode workflow guides you through:
 1. Selecting a network
 2. Choosing a region
 3. Picking a gateway
 4. Creating the tunnel
 5. Generating the WireGuard configuration
+
+Use `--delete-tunnel` or `--get-tunnel-config` for the other API-mode workflows (removing tunnels or exporting existing configs). The Harmony GUI is only needed to manage your API key in these scenarios; all tunnel actions occur via CLI.
 
 ### Display QR code in terminal:
 ```bash

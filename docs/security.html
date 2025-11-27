@@ -69,6 +69,22 @@
             </div>
         </section>
 
+        <section id="converter-modes">
+            <h2>Converter Workflow Notes</h2>
+            <p>The Harmony SASE converter offers both <strong>Basic mode</strong> (stdin/config URL) and <strong>API mode</strong> workflows:</p>
+            <ul>
+                <li><strong>Basic mode:</strong> Configure/manage tunnels entirely in the Harmony GUI and pipe the downloaded WireGuard script into the converter via stdin.</li>
+                <li><strong>API mode – create/delete/export:</strong> Use <code>--create-tunnel</code>, <code>--delete-tunnel</code>, or <code>--get-tunnel-config</code> to manage connectors directly via API, merging WireGuard routes and emitting <code>hsase-&lt;tunnel&gt;.conf</code>.</li>
+            </ul>
+            <div class="alert alert-warning">
+                <strong>Routing limitations:</strong> The public API only exposes route details for WireGuard connectors. IPSec tunnels advertising <code>0.0.0.0/0</code> or other routes cannot be inspected automatically, so add those networks manually (for example via <code>--allowed</code> or by editing the resulting config).
+            </div>
+            <div class="alert alert-info">
+                <strong>Least-privilege defaults:</strong> The converter intentionally never injects <code>0.0.0.0/0</code>. Full-tunnel routing must be explicitly requested so that exported configs stay as restrictive as possible.
+            </div>
+            <p>Use the global <code>--debug</code> flag to reveal API calls, token retrieval, and file-writing steps when auditing changes.</p>
+        </section>
+
         <section id="key-management">
             <h2>Key Management</h2>
 

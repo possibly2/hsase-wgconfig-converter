@@ -1,5 +1,0 @@
-CONFIG_privateKey="test-private-key"
-CONFIG_pubKey="test-public-key"
-CONFIG_address="10.0.0.2/32"
-CONFIG_allowedIP="0.0.0.0/0"
-CONFIG_endpoint="vpn.example.com:51820"

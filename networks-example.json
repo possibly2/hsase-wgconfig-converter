@@ -1,0 +1,1051 @@
+[
+    {
+        "name": "LabsNet",
+        "tags": [
+            "LabsNet"
+        ],
+        "dns": "emea-experts-jqaigttvbi.eu.zta-sase.checkpoint.com",
+        "subnet": "10.255.0.0/16",
+        "regions": [
+            {
+                "network": "JQaIgttvbI",
+                "dns": "emea-experts-jqaigttvbi-zswgtttdnk.eu.zta-sase.checkpoint.com",
+                "name": "London 4",
+                "instances": [
+                    {
+                        "network": "JQaIgttvbI",
+                        "region": "zsWGtTtDNK",
+                        "instanceType": "vc2-2c-2gb",
+                        "imageType": "v3",
+                        "imageVersion": "2025071300",
+                        "dns": "emea-experts-isqurifm8o.eu.zta-sase.checkpoint.com",
+                        "ip": "78.141.231.191",
+                        "tunnels": [
+                            {
+                                "interfaceName": "LondonLab01",
+                                "instance": "isQurIfM8o",
+                                "region": "zsWGtTtDNK",
+                                "leftSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "rightSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "right": "81.145.222.100",
+                                "rightID": "81.145.222.100",
+                                "keyExchange": "ikev2",
+                                "ikeLifeTime": "8h",
+                                "lifetime": "1h",
+                                "dpdDelay": "10s",
+                                "dpdTimeout": "30s",
+                                "passphrase": "LULwg9a2EOXaEFzW9WhoYUYtEedlZbapKNiJTusQ3C5lSKuSDJ",
+                                "phase1": {
+                                    "auth": [
+                                        "sha256"
+                                    ],
+                                    "dh": [
+                                        2
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "phase2": {
+                                    "auth": [
+                                        "sha256"
+                                    ],
+                                    "dh": [
+                                        2
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "dpdAction": "restart",
+                                "network": "JQaIgttvbI",
+                                "type": "ipsec",
+                                "id": "EAvv54eFLX",
+                                "isHA": true,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2024-06-27T11:42:32.654Z",
+                                "updatedAt": "2025-10-24T09:32:36.236Z"
+                            },
+                            {
+                                "features": {
+                                    "cloudSecurity": {},
+                                    "symmetricInnerMesh": {
+                                        "enabled": false
+                                    },
+                                    "DNSServices": {
+                                        "redirectToResolver": {
+                                            "enabled": true
+                                        }
+                                    }
+                                },
+                                "authType": "psk",
+                                "network": "JQaIgttvbI",
+                                "region": "zsWGtTtDNK",
+                                "instance": "isQurIfM8o",
+                                "interfaceName": "PawelLab",
+                                "type": "connector",
+                                "leftAllowedIP": [
+                                    "192.168.253.1/32"
+                                ],
+                                "leftEndpoint": "192.168.253.1",
+                                "vault": "saferx/data/J9SnNzSSZa/JQaIgttvbI/zsWGtTtDNK/isQurIfM8o/PawelLab",
+                                "requestConfigToken": "NTRkMmQ4MzdhNmQwMDExYzViYmJiN2NhYjg3ZGFmNmExMmRhNTBjODZmZmFlYzUx",
+                                "isHA": false,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2025-01-30T10:59:11.390Z",
+                                "updatedAt": "2025-02-16T10:49:30.061Z",
+                                "id": "fBUD3m3d41"
+                            },
+                            {
+                                "interfaceName": "GenAIAWSVPC01",
+                                "instance": "isQurIfM8o",
+                                "region": "zsWGtTtDNK",
+                                "leftSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "rightSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "right": "3.9.61.51",
+                                "rightID": "3.9.61.51",
+                                "keyExchange": "ikev2",
+                                "ikeLifeTime": "8h",
+                                "lifetime": "1h",
+                                "dpdDelay": "10s",
+                                "dpdTimeout": "30s",
+                                "passphrase": "GT6UcBe5LIPhHNzwTrrSM9NjVCcMkokq",
+                                "phase1": {
+                                    "auth": [
+                                        "sha512"
+                                    ],
+                                    "dh": [
+                                        21
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "phase2": {
+                                    "auth": [
+                                        "sha512"
+                                    ],
+                                    "dh": [
+                                        21
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "dpdAction": "restart",
+                                "network": "JQaIgttvbI",
+                                "type": "ipsec",
+                                "id": "PoLCmu0BDs",
+                                "isHA": true,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2025-10-22T13:23:07.647Z",
+                                "updatedAt": "2025-10-22T13:23:07.650Z"
+                            },
+                            {
+                                "features": {
+                                    "cloudSecurity": {},
+                                    "symmetricInnerMesh": {
+                                        "enabled": false
+                                    },
+                                    "DNSServices": {
+                                        "redirectToResolver": {
+                                            "enabled": true
+                                        }
+                                    }
+                                },
+                                "network": "JQaIgttvbI",
+                                "region": "zsWGtTtDNK",
+                                "instance": "isQurIfM8o",
+                                "interfaceName": "CStesttun1",
+                                "type": "connector",
+                                "authType": "psk",
+                                "leftAllowedIP": [
+                                    "192.168.77.3/32"
+                                ],
+                                "leftEndpoint": "78.141.231.191",
+                                "vault": "saferx/data/J9SnNzSSZa/JQaIgttvbI/zsWGtTtDNK/isQurIfM8o/CStesttun1",
+                                "requestConfigToken": "MjY4NmZkODU4YWU0ZWE2ZTFlNTczZTY0NzM0NjRiMDNjODg3Mjc1Yjc5YjgwZDk2",
+                                "isHA": false,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2025-11-04T09:57:31.220Z",
+                                "updatedAt": "2025-11-04T09:57:31.222Z",
+                                "id": "RfIh6SNjzu"
+                            }
+                        ],
+                        "tenantId": "emea-experts",
+                        "statusFailed": false,
+                        "createdAt": "2024-06-27T11:27:49.178Z",
+                        "updatedAt": "2025-11-04T09:57:31.229Z",
+                        "id": "isQurIfM8o"
+                    }
+                ],
+                "tenantId": "emea-experts",
+                "createdAt": "2024-06-27T11:27:49.161Z",
+                "updatedAt": "2025-02-25T15:29:16.923Z",
+                "id": "zsWGtTtDNK"
+            },
+            {
+                "network": "JQaIgttvbI",
+                "dns": "emea-experts-jqaigttvbi-suo3ghgffb.eu.zta-sase.checkpoint.com",
+                "name": "London 2",
+                "instances": [
+                    {
+                        "network": "JQaIgttvbI",
+                        "region": "sUo3GHGFfB",
+                        "instanceType": "s-2vcpu-2gb",
+                        "imageType": "v3",
+                        "imageVersion": "2025071300",
+                        "dns": "emea-experts-jzrgbgadl9.eu.zta-sase.checkpoint.com",
+                        "ip": "188.166.155.40",
+                        "tunnels": [
+                            {
+                                "interfaceName": "LondonLab02",
+                                "instance": "JzRGbgadl9",
+                                "region": "sUo3GHGFfB",
+                                "leftSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "rightSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "right": "81.145.222.100",
+                                "rightID": "81.145.222.100",
+                                "keyExchange": "ikev2",
+                                "ikeLifeTime": "8h",
+                                "lifetime": "1h",
+                                "dpdDelay": "10s",
+                                "dpdTimeout": "30s",
+                                "passphrase": "LULwg9a2EOXaEFzW9WhoYUYtEedlZbapKNiJTusQ3C5lSKuSDJ",
+                                "phase1": {
+                                    "auth": [
+                                        "sha256"
+                                    ],
+                                    "dh": [
+                                        2
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "phase2": {
+                                    "auth": [
+                                        "sha256"
+                                    ],
+                                    "dh": [
+                                        2
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "dpdAction": "restart",
+                                "network": "JQaIgttvbI",
+                                "type": "ipsec",
+                                "id": "to8GdAsXV8",
+                                "isHA": true,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2024-06-27T11:42:32.683Z",
+                                "updatedAt": "2025-10-24T09:32:36.261Z"
+                            },
+                            {
+                                "interfaceName": "MucLab",
+                                "instance": "JzRGbgadl9",
+                                "region": "sUo3GHGFfB",
+                                "leftSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "rightSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "right": "24.134.25.61",
+                                "rightID": "192.168.0.160",
+                                "keyExchange": "ikev2",
+                                "ikeLifeTime": "8h",
+                                "lifetime": "1h",
+                                "dpdDelay": "10s",
+                                "dpdTimeout": "30s",
+                                "passphrase": "Cijx65Ii",
+                                "phase1": {
+                                    "auth": [
+                                        "sha256"
+                                    ],
+                                    "dh": [
+                                        14
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "phase2": {
+                                    "auth": [
+                                        "sha256"
+                                    ],
+                                    "dh": [
+                                        14
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "dpdAction": "restart",
+                                "network": "JQaIgttvbI",
+                                "type": "ipsec",
+                                "id": "mwVNd7HZdH",
+                                "isHA": false,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2025-02-23T14:46:13.676Z",
+                                "updatedAt": "2025-09-28T09:24:07.515Z"
+                            },
+                            {
+                                "interfaceName": "GenAIAWSVPC02",
+                                "instance": "JzRGbgadl9",
+                                "region": "sUo3GHGFfB",
+                                "leftSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "rightSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "right": "3.10.14.102",
+                                "rightID": "3.10.14.102",
+                                "keyExchange": "ikev2",
+                                "ikeLifeTime": "8h",
+                                "lifetime": "1h",
+                                "dpdDelay": "10s",
+                                "dpdTimeout": "30s",
+                                "passphrase": "Dq1lSxQfoM0QbSBh4isZy4F9.DJFYfwW",
+                                "phase1": {
+                                    "auth": [
+                                        "sha512"
+                                    ],
+                                    "dh": [
+                                        21
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "phase2": {
+                                    "auth": [
+                                        "sha512"
+                                    ],
+                                    "dh": [
+                                        21
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "dpdAction": "restart",
+                                "network": "JQaIgttvbI",
+                                "type": "ipsec",
+                                "id": "oJKiPMZAEM",
+                                "isHA": true,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2025-10-22T13:23:07.677Z",
+                                "updatedAt": "2025-10-22T13:23:07.678Z"
+                            },
+                            {
+                                "features": {
+                                    "cloudSecurity": {},
+                                    "symmetricInnerMesh": {
+                                        "enabled": false
+                                    },
+                                    "DNSServices": {
+                                        "redirectToResolver": {
+                                            "enabled": true
+                                        }
+                                    }
+                                },
+                                "network": "JQaIgttvbI",
+                                "region": "sUo3GHGFfB",
+                                "instance": "JzRGbgadl9",
+                                "interfaceName": "CSHomeLabWG",
+                                "type": "connector",
+                                "authType": "psk",
+                                "leftAllowedIP": [
+                                    "10.17.0.0/18",
+                                    "10.17.71.0/24"
+                                ],
+                                "leftEndpoint": "0.0.0.0",
+                                "vault": "saferx/data/J9SnNzSSZa/JQaIgttvbI/sUo3GHGFfB/JzRGbgadl9/CSHomeLabWG",
+                                "requestConfigToken": "NzUwOGQ1ZGM4OWRmOGY3OGMzZjg3MmNlMDAxZDEzYWMwMmFkMzEzYTRjMGM2NDY5",
+                                "isHA": false,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2025-10-27T13:20:14.135Z",
+                                "updatedAt": "2025-10-28T15:00:56.831Z",
+                                "id": "uFAkfHJAsB"
+                            },
+                            {
+                                "interfaceName": "TKHome",
+                                "instance": "JzRGbgadl9",
+                                "region": "sUo3GHGFfB",
+                                "leftSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "rightSubnets": [
+                                    "172.31.200.0/24",
+                                    "172.31.202.0/24"
+                                ],
+                                "right": "145.40.188.202",
+                                "rightID": "145.40.188.202",
+                                "keyExchange": "ikev2",
+                                "ikeLifeTime": "8h",
+                                "lifetime": "1h",
+                                "dpdDelay": "10s",
+                                "dpdTimeout": "30s",
+                                "passphrase": "oZ5LhTE3RmcjCumHUwqs+/MMtTZ73w1D",
+                                "phase1": {
+                                    "auth": [
+                                        "sha1"
+                                    ],
+                                    "dh": [
+                                        20
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "phase2": {
+                                    "auth": [
+                                        "sha1"
+                                    ],
+                                    "dh": [
+                                        20
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "dpdAction": "restart",
+                                "network": "JQaIgttvbI",
+                                "type": "ipsec",
+                                "id": "usILgIwDi5",
+                                "isHA": false,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2025-10-28T09:09:43.049Z",
+                                "updatedAt": "2025-10-28T09:09:43.052Z"
+                            },
+                            {
+                                "features": {
+                                    "cloudSecurity": {},
+                                    "symmetricInnerMesh": {
+                                        "enabled": false
+                                    },
+                                    "DNSServices": {
+                                        "redirectToResolver": {
+                                            "enabled": true
+                                        }
+                                    }
+                                },
+                                "network": "JQaIgttvbI",
+                                "region": "sUo3GHGFfB",
+                                "instance": "JzRGbgadl9",
+                                "interfaceName": "CSMacBookWG",
+                                "type": "connector",
+                                "authType": "psk",
+                                "leftAllowedIP": [
+                                    "192.168.71.1/32"
+                                ],
+                                "leftEndpoint": "0.0.0.0",
+                                "vault": "saferx/data/J9SnNzSSZa/JQaIgttvbI/sUo3GHGFfB/JzRGbgadl9/CSMacBookWG",
+                                "requestConfigToken": "M2UxZmQzNzZiM2NkOGU1ZmNmYmI4MjA1ZmJjODEyMGY2N2FiNTA3ODAwNmM4ZDc5",
+                                "isHA": false,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2025-10-30T08:39:32.755Z",
+                                "updatedAt": "2025-10-30T08:39:32.755Z",
+                                "id": "xgHNzwcLqT"
+                            }
+                        ],
+                        "tenantId": "emea-experts",
+                        "statusFailed": false,
+                        "createdAt": "2024-06-27T11:27:49.353Z",
+                        "updatedAt": "2025-10-30T08:39:32.762Z",
+                        "id": "JzRGbgadl9"
+                    }
+                ],
+                "tenantId": "emea-experts",
+                "createdAt": "2024-06-27T11:27:49.321Z",
+                "updatedAt": "2025-02-25T15:29:16.947Z",
+                "id": "sUo3GHGFfB"
+            },
+            {
+                "network": "JQaIgttvbI",
+                "dns": "emea-experts-jqaigttvbi-i4ddi9cvid.eu.zta-sase.checkpoint.com",
+                "name": "Stockholm",
+                "instances": [
+                    {
+                        "network": "JQaIgttvbI",
+                        "region": "I4DdI9CvID",
+                        "instanceType": "2048",
+                        "imageType": "v3",
+                        "imageVersion": "2025071300",
+                        "dns": "emea-experts-jmnqjyv1fa.eu.zta-sase.checkpoint.com",
+                        "ip": "212.59.66.122",
+                        "tunnels": [],
+                        "tenantId": "emea-experts",
+                        "createdAt": "2025-11-04T08:05:22.225Z",
+                        "updatedAt": "2025-11-04T08:05:22.225Z",
+                        "id": "jmnqjyv1fa"
+                    }
+                ],
+                "tenantId": "emea-experts",
+                "createdAt": "2025-11-04T08:05:22.208Z",
+                "updatedAt": "2025-11-04T08:05:22.232Z",
+                "id": "I4DdI9CvID"
+            }
+        ],
+        "applications": [
+            "X4aV1pc2MS",
+            "OAai78uaHx",
+            "wIIyuedy4A",
+            "QeRiPKZ4hM",
+            "ZlUnsG6oCb",
+            "SUmNaCm838",
+            "sYoCbBt5ho",
+            "9ljLShzMKO",
+            "0GtrtKitkQ",
+            "uFNkix6bwz",
+            "lr7mhU2rsM",
+            "Ci20h0UpOQ",
+            "MQabX2xHRp",
+            "3nvlnVoSjZ",
+            "LxCBKBGCHu",
+            "rFIcUgMG4x",
+            "miRG4odLp6",
+            "yKQqieaGAV",
+            "UCPKXH6aad",
+            "WDKZ8aA1lq"
+        ],
+        "accessType": "private",
+        "isDefault": false,
+        "tenantId": "emea-experts",
+        "asn": 64512,
+        "createdAt": "2024-06-27T11:27:49.150Z",
+        "updatedAt": "2025-11-04T08:05:22.217Z",
+        "id": "JQaIgttvbI"
+    },
+    {
+        "name": "Andere",
+        "tags": [],
+        "dns": "emea-experts-x8mhbebth3.eu.zta-sase.checkpoint.com",
+        "subnet": "10.254.0.0/16",
+        "regions": [
+            {
+                "network": "x8MHBEBTH3",
+                "dns": "emea-experts-x8mhbebth3-wjmwzb1rsd.eu.zta-sase.checkpoint.com",
+                "name": "Ashburn",
+                "instances": [
+                    {
+                        "network": "x8MHBEBTH3",
+                        "region": "WJMWzB1rSd",
+                        "instanceType": "2048",
+                        "imageType": "v3",
+                        "imageVersion": "2025071300",
+                        "dns": "emea-experts-tydluomqpe.eu.zta-sase.checkpoint.com",
+                        "ip": "64.226.141.39",
+                        "tunnels": [
+                            {
+                                "interfaceName": "TestR01",
+                                "instance": "TyDlUoMQPe",
+                                "region": "WJMWzB1rSd",
+                                "leftSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "rightSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "right": "213.225.8.75",
+                                "rightID": "192.168.0.2",
+                                "keyExchange": "ikev2",
+                                "ikeLifeTime": "8h",
+                                "lifetime": "1h",
+                                "dpdDelay": "10s",
+                                "dpdTimeout": "30s",
+                                "passphrase": "test1234!",
+                                "phase1": {
+                                    "auth": [
+                                        "sha256"
+                                    ],
+                                    "dh": [
+                                        14
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "phase2": {
+                                    "auth": [
+                                        "sha256"
+                                    ],
+                                    "dh": [
+                                        14
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "dpdAction": "restart",
+                                "network": "x8MHBEBTH3",
+                                "type": "ipsec",
+                                "id": "JAu0Cz5NeM",
+                                "isHA": true,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2024-10-23T11:23:32.852Z",
+                                "updatedAt": "2025-09-28T09:24:06.535Z"
+                            }
+                        ],
+                        "tenantId": "emea-experts",
+                        "statusFailed": false,
+                        "createdAt": "2024-09-05T13:40:07.723Z",
+                        "updatedAt": "2025-07-27T14:25:25.761Z",
+                        "id": "TyDlUoMQPe"
+                    },
+                    {
+                        "network": "x8MHBEBTH3",
+                        "region": "WJMWzB1rSd",
+                        "instanceType": "2048",
+                        "imageType": "v3",
+                        "imageVersion": "2025071300",
+                        "dns": "emea-experts-nb2tbdhcqg.eu.zta-sase.checkpoint.com",
+                        "ip": "64.226.130.227",
+                        "tunnels": [
+                            {
+                                "interfaceName": "TestR02",
+                                "instance": "nB2TbDHcQG",
+                                "region": "WJMWzB1rSd",
+                                "leftSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "rightSubnets": [
+                                    "0.0.0.0/0"
+                                ],
+                                "right": "89.144.196.141",
+                                "rightID": "192.168.0.2",
+                                "keyExchange": "ikev2",
+                                "ikeLifeTime": "8h",
+                                "lifetime": "1h",
+                                "dpdDelay": "10s",
+                                "dpdTimeout": "30s",
+                                "passphrase": "test1234!",
+                                "phase1": {
+                                    "auth": [
+                                        "sha256"
+                                    ],
+                                    "dh": [
+                                        14
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "phase2": {
+                                    "auth": [
+                                        "sha256"
+                                    ],
+                                    "dh": [
+                                        14
+                                    ],
+                                    "encryption": [
+                                        "aes256"
+                                    ]
+                                },
+                                "dpdAction": "restart",
+                                "network": "x8MHBEBTH3",
+                                "type": "ipsec",
+                                "id": "XpFKOcnDGU",
+                                "isHA": true,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2024-10-23T11:23:32.880Z",
+                                "updatedAt": "2025-09-28T09:24:06.535Z"
+                            }
+                        ],
+                        "tenantId": "emea-experts",
+                        "statusFailed": false,
+                        "createdAt": "2024-10-23T11:18:19.453Z",
+                        "updatedAt": "2025-07-27T14:25:25.771Z",
+                        "id": "nB2TbDHcQG"
+                    }
+                ],
+                "tenantId": "emea-experts",
+                "createdAt": "2024-09-05T13:40:07.665Z",
+                "updatedAt": "2024-10-23T11:18:19.464Z",
+                "id": "WJMWzB1rSd"
+            }
+        ],
+        "applications": [],
+        "accessType": "private",
+        "isDefault": false,
+        "tenantId": "emea-experts",
+        "asn": 64512,
+        "createdAt": "2024-09-05T13:40:07.652Z",
+        "updatedAt": "2025-07-27T14:25:25.750Z",
+        "id": "x8MHBEBTH3"
+    },
+    {
+        "name": "TunnelNet",
+        "tags": [
+            "TunnelNet"
+        ],
+        "dns": "emea-experts-9anq7lznbh.eu.zta-sase.checkpoint.com",
+        "subnet": "192.168.120.0/22",
+        "regions": [
+            {
+                "network": "9Anq7lZnbH",
+                "dns": "emea-experts-9anq7lznbh-m8ddr8ebns.eu.zta-sase.checkpoint.com",
+                "name": "London 2",
+                "instances": [
+                    {
+                        "network": "9Anq7lZnbH",
+                        "region": "M8ddR8eBns",
+                        "instanceType": "s-2vcpu-2gb",
+                        "imageType": "v3",
+                        "imageVersion": "2025071300",
+                        "dns": "emea-experts-csct4sqnpz.eu.zta-sase.checkpoint.com",
+                        "ip": "142.93.32.76",
+                        "tunnels": [
+                            {
+                                "features": {
+                                    "cloudSecurity": {},
+                                    "symmetricInnerMesh": {
+                                        "enabled": false
+                                    },
+                                    "DNSServices": {
+                                        "redirectToResolver": {
+                                            "enabled": true
+                                        }
+                                    }
+                                },
+                                "authType": "psk",
+                                "network": "9Anq7lZnbH",
+                                "region": "M8ddR8eBns",
+                                "instance": "csCT4SQNPz",
+                                "interfaceName": "ctHSASEConn",
+                                "type": "connector",
+                                "leftAllowedIP": [
+                                    "172.23.9.0/24",
+                                    "172.31.100.0/22",
+                                    "172.31.104.0/24",
+                                    "172.31.105.0/24",
+                                    "172.16.1.0/24",
+                                    "172.31.106.0/24"
+                                ],
+                                "leftEndpoint": "81.145.222.100",
+                                "vault": "saferx/data/J9SnNzSSZa/9Anq7lZnbH/M8ddR8eBns/csCT4SQNPz/ctHSASEConn",
+                                "requestConfigToken": "NDcwMTUxODljNjgwOWMzZDkxYTIyMjk4MGFiYjgxMmM4MmRiZjkxNGE4ZWFlMjBl",
+                                "isHA": false,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2024-10-08T10:17:07.777Z",
+                                "updatedAt": "2025-02-16T10:49:30.061Z",
+                                "id": "GdGEFNMKCA"
+                            }
+                        ],
+                        "tenantId": "emea-experts",
+                        "statusFailed": false,
+                        "createdAt": "2024-10-08T10:09:28.885Z",
+                        "updatedAt": "2025-11-03T11:51:11.789Z",
+                        "id": "csCT4SQNPz"
+                    }
+                ],
+                "tenantId": "emea-experts",
+                "createdAt": "2024-10-08T10:09:28.859Z",
+                "updatedAt": "2024-10-08T10:09:28.890Z",
+                "id": "M8ddR8eBns"
+            }
+        ],
+        "applications": [
+            "h7WWyKvo8U",
+            "qoXjkxTV60",
+            "J7136PlSA8",
+            "HBO9p8PvaT",
+            "cvNL2IFkqd",
+            "7VQLJuHrIs",
+            "FnDgZ87wjp",
+            "pB6QZhz1GH",
+            "Q3Qx7G9WNS",
+            "L4mjAGp4Jf",
+            "9SSlVWPwVy",
+            "T37A4ufok3",
+            "vXAVeVTvAX",
+            "bvdkg9vrlQ",
+            "fssE4uktL3",
+            "Dr15kBGmJX",
+            "Wfx8IlOzZA",
+            "pA6I1AffYR",
+            "qS9UhuldE8",
+            "DTlRAOEDJ3",
+            "te4RPK96Qk",
+            "oUjTMOGknM",
+            "ui9SFBur3b",
+            "xcMGBvjUae",
+            "PX3voATpaR"
+        ],
+        "accessType": "private",
+        "isDefault": false,
+        "tenantId": "emea-experts",
+        "createdAt": "2024-10-08T10:09:28.850Z",
+        "updatedAt": "2025-11-03T11:51:18.177Z",
+        "id": "9Anq7lZnbH"
+    },
+    {
+        "name": "CGN-Office",
+        "tags": [],
+        "dns": "emea-experts-t10s2caimh.eu.zta-sase.checkpoint.com",
+        "subnet": "10.253.0.0/16",
+        "regions": [
+            {
+                "network": "T10S2CaiMh",
+                "dns": "emea-experts-t10s2caimh-05jguomwxs.eu.zta-sase.checkpoint.com",
+                "name": "Frankfurt 1",
+                "instances": [
+                    {
+                        "network": "T10S2CaiMh",
+                        "region": "05jGuoMWxS",
+                        "instanceType": "2048",
+                        "imageType": "v3",
+                        "imageVersion": "2025071300",
+                        "dns": "emea-experts-zbwsyzjx9h.eu.zta-sase.checkpoint.com",
+                        "ip": "209.35.239.21",
+                        "tunnels": [
+                            {
+                                "features": {
+                                    "cloudSecurity": {},
+                                    "symmetricInnerMesh": {
+                                        "enabled": false
+                                    },
+                                    "DNSServices": {
+                                        "redirectToResolver": {
+                                            "enabled": true
+                                        }
+                                    }
+                                },
+                                "authType": "psk",
+                                "network": "T10S2CaiMh",
+                                "region": "05jGuoMWxS",
+                                "instance": "zBwsyZjx9h",
+                                "interfaceName": "UbuntuVM",
+                                "type": "connector",
+                                "leftAllowedIP": [
+                                    "192.168.209.0/24"
+                                ],
+                                "leftEndpoint": "192.168.209.62",
+                                "vault": "saferx/data/J9SnNzSSZa/T10S2CaiMh/05jGuoMWxS/zBwsyZjx9h/UbuntuVM",
+                                "requestConfigToken": "NTY1YmFhNDA3NTg0MzFmMzA2YTgwMDA0NDVjNGMyNzgzMTdhOTI4MDI3M2Q4NThi",
+                                "isHA": false,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2025-07-29T09:47:53.456Z",
+                                "updatedAt": "2025-07-29T09:47:53.456Z",
+                                "id": "W4mlzZExDO"
+                            },
+                            {
+                                "features": {
+                                    "cloudSecurity": {},
+                                    "symmetricInnerMesh": {
+                                        "enabled": false
+                                    },
+                                    "DNSServices": {
+                                        "redirectToResolver": {
+                                            "enabled": true
+                                        }
+                                    }
+                                },
+                                "authType": "psk",
+                                "network": "T10S2CaiMh",
+                                "region": "05jGuoMWxS",
+                                "instance": "zBwsyZjx9h",
+                                "interfaceName": "aiHomeConnector",
+                                "type": "connector",
+                                "leftAllowedIP": [
+                                    "192.168.178.0/24"
+                                ],
+                                "leftEndpoint": "192.168.178.62",
+                                "vault": "saferx/data/J9SnNzSSZa/T10S2CaiMh/05jGuoMWxS/zBwsyZjx9h/aiHomeConnector",
+                                "requestConfigToken": "NWYzY2MzM2MzOWIyYTc0MzAwYjQ0ZjllNjFlMDhiMTg3OTA2ZmVjNTc0ZWNmMmQw",
+                                "isHA": false,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2025-08-05T05:59:59.520Z",
+                                "updatedAt": "2025-08-05T05:59:59.521Z",
+                                "id": "FrPcYUJfGC"
+                            },
+                            {
+                                "features": {
+                                    "cloudSecurity": {},
+                                    "symmetricInnerMesh": {
+                                        "enabled": false
+                                    },
+                                    "DNSServices": {
+                                        "redirectToResolver": {
+                                            "enabled": true
+                                        }
+                                    }
+                                },
+                                "authType": "psk",
+                                "network": "T10S2CaiMh",
+                                "region": "05jGuoMWxS",
+                                "instance": "zBwsyZjx9h",
+                                "interfaceName": "MucLabAppConn",
+                                "type": "connector",
+                                "leftAllowedIP": [
+                                    "192.168.10.0/24",
+                                    "192.168.20.0/24"
+                                ],
+                                "leftEndpoint": "192.168.10.29",
+                                "vault": "saferx/data/J9SnNzSSZa/T10S2CaiMh/05jGuoMWxS/zBwsyZjx9h/MucLabAppConn",
+                                "requestConfigToken": "ZTRlZDhjYzIwMmI1YThhMGI3MjdjODEyYjM1ODAyZDUzNGQ2MzcwNDE3ZmU4MjE3",
+                                "isHA": false,
+                                "tenantId": "emea-experts",
+                                "createdAt": "2025-08-12T12:03:55.884Z",
+                                "updatedAt": "2025-08-12T12:03:55.886Z",
+                                "id": "SKQn5mEZrr"
+                            }
+                        ],
+                        "tenantId": "emea-experts",
+                        "createdAt": "2025-07-29T09:43:23.101Z",
+                        "updatedAt": "2025-08-12T12:03:55.893Z",
+                        "id": "zBwsyZjx9h"
+                    }
+                ],
+                "tenantId": "emea-experts",
+                "createdAt": "2025-07-29T09:43:23.012Z",
+                "updatedAt": "2025-07-29T09:43:23.116Z",
+                "id": "05jGuoMWxS"
+            }
+        ],
+        "applications": [
+            "ANIKYuzxq7",
+            "zSNkXGlZoD",
+            "Kw4SyHBogU"
+        ],
+        "accessType": "private",
+        "isDefault": false,
+        "tenantId": "emea-experts",
+        "createdAt": "2025-07-29T09:43:23.002Z",
+        "updatedAt": "2025-08-12T12:14:17.795Z",
+        "id": "T10S2CaiMh"
+    },
+    {
+        "name": "LabsNet2",
+        "tags": [],
+        "dns": "emea-experts-7rwp7mhxox.eu.zta-sase.checkpoint.com",
+        "subnet": "10.252.0.0/16",
+        "regions": [
+            {
+                "network": "7rWP7mHxOx",
+                "dns": "emea-experts-7rwp7mhxox-hubxtfbs5t.eu.zta-sase.checkpoint.com",
+                "name": "London 4",
+                "instances": [
+                    {
+                        "network": "7rWP7mHxOx",
+                        "region": "HUBXtFbs5t",
+                        "instanceType": "vc2-2c-2gb",
+                        "imageType": "v4",
+                        "imageVersion": "2025102901",
+                        "dns": "emea-experts-nkdghxikem.eu.zta-sase.checkpoint.com",
+                        "ip": "78.141.244.50",
+                        "tunnels": [],
+                        "tenantId": "emea-experts",
+                        "createdAt": "2025-11-03T10:58:55.104Z",
+                        "updatedAt": "2025-11-03T10:58:55.105Z",
+                        "id": "NKdGHxikEm"
+                    },
+                    {
+                        "network": "7rWP7mHxOx",
+                        "region": "HUBXtFbs5t",
+                        "instanceType": "vc2-2c-2gb",
+                        "imageType": "v4",
+                        "imageVersion": "2025102901",
+                        "dns": "emea-experts-ubwrenshay.eu.zta-sase.checkpoint.com",
+                        "ip": "95.179.195.8",
+                        "tunnels": [],
+                        "tenantId": "emea-experts",
+                        "createdAt": "2025-11-04T07:57:43.096Z",
+                        "updatedAt": "2025-11-04T07:57:43.097Z",
+                        "id": "UbwRENshaY"
+                    }
+                ],
+                "tenantId": "emea-experts",
+                "createdAt": "2025-11-03T10:58:55.086Z",
+                "updatedAt": "2025-11-04T07:57:43.105Z",
+                "id": "HUBXtFbs5t"
+            },
+            {
+                "network": "7rWP7mHxOx",
+                "dns": "emea-experts-7rwp7mhxox-1tcqcurrao.eu.zta-sase.checkpoint.com",
+                "name": "London 3",
+                "instances": [
+                    {
+                        "network": "7rWP7mHxOx",
+                        "region": "1tCQCurRAO",
+                        "instanceType": "2048",
+                        "imageType": "v4",
+                        "imageVersion": "2025102901",
+                        "dns": "emea-experts-cs1eixkyrb.eu.zta-sase.checkpoint.com",
+                        "ip": "209.35.233.137",
+                        "tunnels": [],
+                        "tenantId": "emea-experts",
+                        "createdAt": "2025-11-03T10:58:55.189Z",
+                        "updatedAt": "2025-11-03T10:58:55.246Z",
+                        "id": "cS1eiXKyrb"
+                    },
+                    {
+                        "network": "7rWP7mHxOx",
+                        "region": "1tCQCurRAO",
+                        "instanceType": "2048",
+                        "imageType": "v4",
+                        "imageVersion": "2025102901",
+                        "dns": "emea-experts-aa51lbcee8.eu.zta-sase.checkpoint.com",
+                        "ip": "209.35.233.138",
+                        "tunnels": [],
+                        "tenantId": "emea-experts",
+                        "createdAt": "2025-11-04T08:08:25.232Z",
+                        "updatedAt": "2025-11-04T08:08:25.232Z",
+                        "id": "AA51lbcee8"
+                    }
+                ],
+                "tenantId": "emea-experts",
+                "createdAt": "2025-11-03T10:58:55.158Z",
+                "updatedAt": "2025-11-04T08:08:25.239Z",
+                "id": "1tCQCurRAO"
+            },
+            {
+                "network": "7rWP7mHxOx",
+                "dns": "emea-experts-7rwp7mhxox-4jrkawe1zd.eu.zta-sase.checkpoint.com",
+                "name": "Stockholm 2",
+                "instances": [
+                    {
+                        "network": "7rWP7mHxOx",
+                        "region": "4JRkAwE1Zd",
+                        "instanceType": "vhp-2c-2gb-intel",
+                        "imageType": "v4",
+                        "imageVersion": "2025102901",
+                        "dns": "emea-experts-8dlaseqeca.eu.zta-sase.checkpoint.com",
+                        "ip": "65.20.113.123",
+                        "tunnels": [],
+                        "tenantId": "emea-experts",
+                        "createdAt": "2025-11-03T10:58:55.374Z",
+                        "updatedAt": "2025-11-03T10:58:55.374Z",
+                        "id": "8DLaseQeCa"
+                    }
+                ],
+                "tenantId": "emea-experts",
+                "createdAt": "2025-11-03T10:58:55.355Z",
+                "updatedAt": "2025-11-03T10:58:55.380Z",
+                "id": "4JRkAwE1Zd"
+            }
+        ],
+        "applications": [],
+        "accessType": "private",
+        "isDefault": false,
+        "tenantId": "emea-experts",
+        "createdAt": "2025-11-03T10:58:55.078Z",
+        "updatedAt": "2025-11-04T08:08:25.202Z",
+        "id": "7rWP7mHxOx"
+    }

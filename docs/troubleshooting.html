@@ -63,6 +63,37 @@
             </div>
         </section>
 
+        <section id="allowedips-issues">
+            <h2>AllowedIPs & Routing Questions</h2>
+
+            <h3>Where is 0.0.0.0/0?</h3>
+            <div class="alert alert-info">
+                <strong>Explanation:</strong> The converter intentionally avoids adding full-tunnel routes on your behalf.
+            </div>
+            <p><strong>Solutions:</strong></p>
+            <ul>
+                <li>Provide <code>--allowed "0.0.0.0/0"</code> (may be repeated for multiple prefixes).</li>
+                <li>Edit the generated config and append <code>0.0.0.0/0</code> manually.</li>
+                <li>Document when full-tunnel routing is acceptable before enabling it.</li>
+            </ul>
+
+            <h3>Why are IPSec-advertised routes missing?</h3>
+            <p>The Harmony SASE API currently exposes route data only for WireGuard connectors. IPSec tunnels that publish <code>0.0.0.0/0</code> or other networks cannot be enumerated automatically.</p>
+            <p><strong>Workaround:</strong> Keep an inventory of IPSec routes and append them via <code>--allowed</code> or manual edits when creating or exporting configs.</p>
+        </section>
+
+        <section id="converter-workflows">
+            <h2>Workflow Tips (Basic &amp; API Modes)</h2>
+            <ul>
+                <li><strong>Basic mode (stdin/config URL):</strong> Always verify the downloaded script came from a trusted Harmony GUI session before piping it into the converter.</li>
+                <li><strong>API mode – creation (`--create-tunnel`):</strong> The script merges AllowedIPs from other WireGuard connectors in the same network. Routes advertised via IPSec connectors (especially <code>0.0.0.0/0</code>) are not exposed by the Harmony SASE API, so add those networks manually with <code>--allowed</code> or by editing the config.</li>
+                <li><strong>Default scope:</strong> <code>0.0.0.0/0</code> is never inserted automatically. If you expect all traffic to traverse the tunnel, include that prefix yourself.</li>
+                <li><strong>API mode – export (`--get-tunnel-config`):</strong> Use this to regenerate configs for existing connectors without creating new tunnels; handy for reissuing configs after route changes.</li>
+                <li><strong>API mode – deletion (`--delete-tunnel`):</strong> Accepts comma-separated selections and requires typing <code>DELETE</code> to avoid accidental removal.</li>
+                <li><strong>Verbose mode:</strong> Pass <code>--debug</code> to any workflow to surface API URLs, HTTP status codes, and file output locations when troubleshooting.</li>
+            </ul>
+        </section>
+
         <section id="basic-checks">
             <h2>Basic Diagnostic Checks</h2>
 
@@ -403,6 +434,7 @@ ping -c 5 -M do -s 1400 $ENDPOINT</div>
             <h2>Logs & Debugging</h2>
 
             <h3>Enable Verbose Logging</h3>
+            <p>Run the converter with <code>--debug</code> to display API calls, HTTP status codes, and file-write locations before checking OS logs.</p>
 
             <h4>Linux</h4>
             <div class="command-block"># Check system logs
